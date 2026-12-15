@@ -1,8 +1,0 @@
-.nx-skip{position:fixed;left:12px;top:-64px;z-index:100000;background:var(--theme-accent,#ff5fa8);color:#120a26;font-weight:800;padding:10px 18px;border-radius:999px;transition:top .15s}
-.nx-skip:focus{top:12px}
-:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--theme-accent,#ff5fa8);outline-offset:3px}
-[data-nx]:focus-visible{outline-offset:6px;border-radius:2rem}
-.nx-count{margin-left:.75rem;font-size:.75rem;font-weight:700;color:#94a3b8;vertical-align:middle}
-.nx-top{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:90;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(37,26,71,.94);color:var(--theme-accent,#ff5fa8);border:1px solid var(--theme-accent,#ff5fa8);box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
-.nx-top.on{opacity:1;transform:none;pointer-events:auto}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.animate-spin{animation-duration:1.2s!important;animation-iteration-count:infinite!important}}
