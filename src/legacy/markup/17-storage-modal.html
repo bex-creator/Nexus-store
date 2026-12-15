@@ -1,0 +1,59 @@
+<!-- Storage Manager: operates on this browser only and does not touch account or purchase records. -->
+  <div id="nexus-storage-modal" class="fixed inset-0 z-[220] hidden items-center justify-center bg-black/80 backdrop-blur-md px-3 sm:px-6">
+    <div class="glass-panel w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-3xl border border-cyan-500/25 p-5 sm:p-7 shadow-2xl">
+      <div class="flex items-start justify-between gap-4 mb-5">
+<div>
+<p class="text-[10px] uppercase tracking-[.22em] font-black text-cyan-300">Offline first</p>
+<h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Storage Manager</h2>
+<p class="text-sm text-slate-400 mt-2">Local browser cache for faster loading and basic offline browsing.</p>
+</div>
+<button data-click="closeModal" data-arg="nexus-storage-modal" class="rounded-full p-2 text-slate-400 hover:text-white" aria-label="Close Storage Manager"><i class="ph-bold ph-x text-xl"></i></button>
+</div>
+      <div class="rounded-2xl border border-cyan-500/20 bg-cyan-500/5 p-4 mb-4">
+<div class="flex items-center justify-between gap-3">
+<div>
+<p class="text-sm font-black text-white">Public Store cache</p>
+<p id="nexus-storage-cache-state" class="text-xs text-slate-400 mt-1">Checking…</p>
+</div>
+<label class="inline-flex items-center gap-2 text-xs font-bold text-slate-200"><input id="nexus-offline-enabled" type="checkbox" checked class="accent-cyan-400 w-4 h-4"> Keep catalogue cached</label>
+</div>
+<p class="text-[11px] text-slate-500 mt-3">Public app listings and selected public catalogue data are stored locally. Account balances, private messages, passwords, and purchase permissions are not added to this custom cache. Login, purchases, publishing, and external apps may still require internet.</p>
+</div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="rounded-2xl border border-slate-700 bg-slate-950/60 p-4">
+<p class="text-xs text-slate-400">Cached public apps</p>
+<p id="nexus-storage-app-count" class="text-2xl font-black text-white mt-1">—</p>
+<p id="nexus-storage-last-updated" class="text-[10px] text-slate-500 mt-1">Last updated: —</p>
+</div>
+        <div class="rounded-2xl border border-slate-700 bg-slate-950/60 p-4">
+<p class="text-xs text-slate-400">Cached public data</p>
+<p id="nexus-storage-data-bytes" class="text-2xl font-black text-white mt-1">—</p>
+<p id="nexus-storage-data-count" class="text-[10px] text-slate-500 mt-1">Apps, reviews, news and ads</p>
+</div>
+        <div class="rounded-2xl border border-slate-700 bg-slate-950/60 p-4">
+<p class="text-xs text-slate-400">Nexus localStorage</p>
+<p id="nexus-storage-local-bytes" class="text-2xl font-black text-white mt-1">—</p>
+<p class="text-[10px] text-slate-500 mt-1">Preferences and quick-start catalogue</p>
+</div>
+        <div class="rounded-2xl border border-slate-700 bg-slate-950/60 p-4">
+<p class="text-xs text-slate-400">Browser storage estimate</p>
+<p id="nexus-storage-origin-usage" class="text-2xl font-black text-white mt-1">—</p>
+<p id="nexus-storage-origin-quota" class="text-[10px] text-slate-500 mt-1">Usage and quota are browser estimates</p>
+</div>
+      </div>
+      <div class="rounded-2xl border border-slate-700 bg-slate-900/50 p-4 mt-4">
+<div class="flex items-center justify-between gap-3">
+<div>
+<h3 class="font-black text-white">Offline site assets</h3>
+<p id="nexus-storage-assets" class="text-xs text-slate-400 mt-1">Service worker status: checking…</p>
+</div>
+<button data-click="refreshNexusStorageStats" class="rounded-xl border border-slate-700 px-3 py-2 text-xs font-bold text-slate-200 hover:border-cyan-400"><i class="ph-bold ph-arrows-clockwise mr-1"></i> Refresh</button>
+</div>
+<p class="text-[11px] text-slate-500 mt-3">The first visit needs internet. After the worker has been installed and assets loaded online, it can reuse the saved page shell and compatible static resources. Browser storage can still be evicted by the browser.</p>
+</div>
+      <div class="flex flex-col sm:flex-row flex-wrap gap-2 mt-5">
+<button data-click="requestNexusPersistentStorage" class="rounded-xl border border-cyan-500/30 px-4 py-2.5 text-xs font-black text-cyan-200 hover:bg-cyan-500/10"><i class="ph-bold ph-shield-check mr-1"></i> Request durable storage</button><button data-click="clearNexusOfflineCache" class="rounded-xl border border-rose-500/30 px-4 py-2.5 text-xs font-black text-rose-200 hover:bg-rose-500/10"><i class="ph-bold ph-trash mr-1"></i> Clear offline cache</button><button data-click="closeModal" data-arg="nexus-storage-modal" class="sm:ml-auto rounded-xl bg-slate-800 px-4 py-2.5 text-xs font-black text-white hover:bg-slate-700">Done</button>
+</div>
+      <p class="text-[10px] text-slate-500 mt-4">Clear offline cache removes only cached catalogue snapshots and cached static files. It does not remove account data, balances, purchases, app backups, version checkpoints, or your theme settings.</p>
+    </div>
+  </div>

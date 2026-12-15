@@ -1,0 +1,138 @@
+<!-- PROFILE VIEW -->
+    <div id="view-profile" class="view-section hidden animate-fade-in">
+      <div class="max-w-5xl mx-auto pt-2">
+        
+        <div id="profile-header-card" class="glass-panel rounded-3xl shadow-xl border border-cyber-border mb-8 overflow-hidden">
+           <!-- Content injected by JS -->
+        </div>
+
+        <div id="developer-studio-section" class="mb-8 space-y-5"></div>
+
+        <h2 class="text-lg font-bold mb-4">Studio Catalog · Apps &amp; Projects</h2>
+        <div id="profile-grid-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4"></div>
+
+        <div id="favorites-section" class="hidden mt-10">
+          <h2 class="text-lg font-bold mb-4">Wishlist &amp; Favorites</h2>
+          <div id="favorites-grid-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4"></div>
+        </div>
+
+        <div id="analytics-section" class="hidden mt-10 border-t border-cyber-border pt-8 animate-fade-in">
+          <h2 class="text-lg font-bold mb-6">Developer Console</h2>
+
+          <!-- KPI Cards -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            <div class="glass-panel rounded-2xl p-4 shadow-lg border border-cyber-border">
+               <div class="text-slate-400 text-xs font-bold uppercase tracking-wider mb-1">Revenue</div>
+               <div class="text-2xl font-bold flex items-center gap-1">
+<i class="ph-fill ph-coin text-amber-400 text-xl"></i> <span id="stat-revenue">0</span>
+</div>
+            </div>
+            <div class="glass-panel rounded-2xl p-4 shadow-lg border border-cyber-border">
+               <div class="text-slate-400 text-xs font-bold uppercase tracking-wider mb-1">Installs</div>
+               <div class="text-2xl font-bold"><span id="stat-downloads">0</span></div>
+            </div>
+            <div class="glass-panel rounded-2xl p-4 shadow-lg border border-cyber-border">
+               <div class="text-slate-400 text-xs font-bold uppercase tracking-wider mb-1">Avg Rating</div>
+               <div class="text-2xl font-bold">
+<span id="stat-rating">0.0</span> <span class="text-xs text-slate-500" id="stat-rating-count">(0)</span>
+</div>
+            </div>
+            <div class="glass-panel rounded-2xl p-4 shadow-lg border border-cyber-border">
+               <div class="text-slate-400 text-xs font-bold uppercase tracking-wider mb-1">Store Views</div>
+               <div class="text-2xl font-bold"><span id="stat-views">0</span></div>
+            </div>
+          </div>
+
+          <div class="mb-8">
+             <div class="flex items-center justify-between mb-2">
+                 <button data-click="generateDevInsights" id="btn-generate-insights" class="bg-cyan-500/10 text-theme-accent px-4 py-2 rounded-full font-bold text-xs transition-colors flex items-center gap-1.5 border border-cyan-500/30">
+                     <i class="ph-fill ph-sparkle"></i> AI Insights
+                 </button>
+             </div>
+             <div id="dev-insights-container" class="hidden">
+                 <p id="dev-insights-text" class="text-slate-200 text-sm glass-panel p-4 rounded-2xl border border-cyber-border whitespace-pre-line"></p>
+             </div>
+          </div>
+
+          <section class="glass-panel rounded-3xl p-5 sm:p-6 border border-cyan-500/25 mb-8">
+            <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-5">
+              <div class="flex items-start gap-3">
+                <div class="w-11 h-11 shrink-0 rounded-2xl bg-cyan-500/15 text-theme-accent flex items-center justify-center"><i class="ph-fill ph-shield-check text-2xl"></i></div>
+                <div>
+<p class="text-[10px] uppercase tracking-[.2em] font-black text-theme-accent mb-1">AI-powered · On demand</p>
+<h3 class="text-xl font-black">AI Developer Lab</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-2xl">Run targeted checks on your published apps. Results are suggestions, not proof that an app is safe or bug-free. Source snippets are sent to the configured AI service after likely secrets are redacted.</p>
+</div>
+              </div>
+              <div class="w-full md:w-72 shrink-0">
+<label for="nexus-ai-tool-app" class="block text-[10px] uppercase tracking-widest font-black text-slate-500 mb-1.5">App to analyze</label><select id="nexus-ai-tool-app" class="w-full rounded-xl border border-cyber-border bg-slate-950/80 text-white px-3 py-3 text-sm outline-none focus:border-cyan-400"><option value="">Loading your apps…</option></select>
+</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
+              <button data-click="runNexusAiTool" data-arg="security" class="text-left rounded-2xl border border-cyan-500/25 bg-cyan-500/5 p-4 hover:border-cyan-400 hover:bg-cyan-500/10 transition-colors"><span class="flex items-center gap-2 font-black"><i class="ph-fill ph-shield-check text-cyan-400 text-xl"></i> Security Scanner</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-2">Look for exposed secrets and risky code patterns.</span></button>
+              <button data-click="runNexusAiTool" data-arg="performance" class="text-left rounded-2xl border border-indigo-500/25 bg-indigo-500/5 p-4 hover:border-indigo-400 transition-colors"><span class="flex items-center gap-2 font-black"><i class="ph-fill ph-gauge text-indigo-400 text-xl"></i> Performance Doctor</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-2">Find likely rendering, memory, and loading bottlenecks.</span></button>
+              <button data-click="runNexusAiTool" data-arg="bugs" class="text-left rounded-2xl border border-amber-500/25 bg-amber-500/5 p-4 hover:border-amber-400 transition-colors"><span class="flex items-center gap-2 font-black"><i class="ph-fill ph-bug text-amber-400 text-xl"></i> Bug Report Detective</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-2">Group similar user reports and surface recurring problems.</span></button>
+              <button data-click="runNexusAiTool" data-arg="phishing" class="text-left rounded-2xl border border-rose-500/25 bg-rose-500/5 p-4 hover:border-rose-400 transition-colors"><span class="flex items-center gap-2 font-black"><i class="ph-fill ph-shield-warning text-rose-400 text-xl"></i> Scam &amp; Phishing Check</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-2">Review the listing and visible URL/code indicators for red flags.</span></button>
+              <button data-click="runNexusAiTool" data-arg="updateRisk" class="text-left rounded-2xl border border-violet-500/25 bg-violet-500/5 p-4 hover:border-violet-400 transition-colors"><span class="flex items-center gap-2 font-black"><i class="ph-fill ph-git-compare text-violet-400 text-xl"></i> Update Risk Analyzer</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-2">Compare saved versions and flag changes that could break an app.</span></button>
+              <div class="rounded-2xl border border-cyber-border p-4 flex items-start gap-2 text-xs text-slate-500 dark:text-slate-400">
+<i class="ph-fill ph-info text-lg text-theme-accent shrink-0"></i><span>These checks run only when you click them. External websites are not fetched or executed; URL-only listings receive a limited metadata review.</span>
+</div>
+            </div>
+            <div id="nexus-ai-tool-status" class="hidden mt-4 rounded-xl border border-cyber-border p-3 text-sm text-slate-400" role="status" aria-live="polite"></div>
+            <div id="nexus-ai-tool-output" class="hidden mt-4 rounded-2xl border border-cyber-border bg-slate-950/60 p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-3 mb-3">
+<h4 id="nexus-ai-tool-output-title" class="font-black text-white">Analysis</h4>
+<span id="nexus-ai-tool-output-meta" class="text-[10px] uppercase tracking-widest font-bold text-slate-500"></span>
+</div>
+              <pre id="nexus-ai-tool-output-text" class="text-sm leading-6 whitespace-pre-wrap break-words font-sans text-slate-200"></pre>
+            </div>
+          </section>
+
+          <div class="glass-panel rounded-2xl p-5 shadow-lg border border-violet-500/30 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-3">
+<div class="w-11 h-11 rounded-xl bg-violet-500/15 text-violet-300 flex items-center justify-center"><i class="ph-fill ph-users-three text-2xl"></i></div>
+<div>
+<h3 class="font-black">Beta Tester Manager</h3>
+<p class="text-sm text-slate-400 mt-1">Review invite lists, remove individual testers, or revoke an entire private beta release.</p>
+</div>
+</div>
+            <button data-click="openBetaTesterManager" class="shrink-0 rounded-full bg-violet-500 hover:bg-violet-400 text-white px-5 py-2.5 text-sm font-black"><i class="ph-bold ph-users-three mr-1"></i> Manage testers</button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+             <div class="lg:col-span-2 glass-panel rounded-2xl p-5 shadow-lg border border-cyber-border flex flex-col">
+                <div class="flex items-center justify-between mb-4">
+                   <h3 class="font-bold text-sm">Performance</h3>
+                   <select id="analytics-timeframe" onchange="window.updateAnalyticsChart(this.value)" class="bg-slate-900 border border-slate-700 text-slate-300 text-xs font-bold px-3 py-1 rounded-lg outline-none">
+                       <option value="7d">7 Days</option>
+                       <option value="30d">30 Days</option>
+                       <option value="1y">1 Year</option>
+                   </select>
+                </div>
+                <div class="flex-1 h-40 relative w-full" id="analytics-chart"></div>
+                <div class="flex justify-between mt-2 text-xs text-slate-500" id="analytics-chart-labels"></div>
+             </div>
+             
+             <div class="glass-panel rounded-2xl p-5 shadow-lg border border-cyber-border h-64 flex flex-col">
+                <h3 class="font-bold text-sm mb-3">Recent Transactions</h3>
+                <div class="flex-1 overflow-y-auto custom-scrollbar space-y-2" id="analytics-sales-feed"></div>
+             </div>
+          </div>
+
+          <div class="glass-panel rounded-2xl shadow-lg border border-cyber-border overflow-x-auto">
+             <table class="w-full text-left text-sm">
+                <thead>
+                   <tr class="bg-black/30 border-b border-cyber-border text-slate-400">
+                      <th class="py-3 px-4 font-medium">App Name</th>
+                      <th class="py-3 px-4 font-medium">Price</th>
+                      <th class="py-3 px-4 font-medium">Installs</th>
+                      <th class="py-3 px-4 font-medium">Conv.</th>
+                      <th class="py-3 px-4 font-medium">Revenue</th>
+                   </tr>
+                </thead>
+                <tbody id="analytics-app-list" class="divide-y divide-cyber-border"></tbody>
+             </table>
+          </div>
+        </div>
+      </div>
+    </div>

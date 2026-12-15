@@ -1,0 +1,95 @@
+<!-- HOME VIEW -->
+    <div id="view-home" class="view-section block animate-fade-in">
+      <div id="nexus-offline-status-banner" class="hidden mb-5 rounded-2xl border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-sm text-amber-100" role="status" aria-live="polite"></div>
+      <div id="nexus-game-jam-banner" class="hidden mb-6" role="region" aria-label="Live Nexus Game Jam" aria-live="polite"></div>
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
+        <div id="category-filters" class="flex gap-2 overflow-x-auto hide-scrollbar pb-1 w-full sm:flex-1">
+          <!-- Populated by JS -->
+        </div>
+        <div class="relative flex-shrink-0 hidden sm:block">
+          <select id="sort-filter" onchange="window.setSort(this.value)" class="appearance-none bg-slate-900/90 border border-slate-800 text-slate-200 text-xs font-bold rounded-full pl-4 pr-8 py-2 focus:border-cyan-400 outline-none cursor-pointer shadow-md">
+            <option value="trending">🔥 Trending</option>
+            <option value="newest">✨ New Releases</option>
+            <option value="top_rated">⭐ Top Rated</option>
+            <option value="price_low">🤑 Free First</option>
+          </select>
+          <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-400">
+            <i class="ph-bold ph-caret-down text-xs"></i>
+          </div>
+        </div>
+      </div>
+
+      <div id="home-empty" class="hidden flex-col items-center justify-center py-20 text-center animate-fade-in">
+        <i class="ph ph-magnifying-glass text-5xl text-slate-400 mb-3"></i>
+        <h2 class="text-xl font-bold text-slate-800 dark:text-white">No results found</h2>
+        <p class="text-slate-500 text-sm max-w-sm mt-1">Try searching for different keywords or categories.</p>
+      </div>
+
+      <!-- Hero & Sponsored Layout Section with mb-16 spacing -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch mb-16">
+        <!-- Recommended Hero Card -->
+        <section id="home-picks" class="lg:col-span-2 w-full hidden flex-col">
+          <div class="flex items-center justify-between mb-4 pr-2">
+            <h2 class="text-xl font-bold tracking-tight flex items-center gap-2">
+               Recommended for you
+            </h2>
+            <span class="text-sm font-bold text-theme-accent hover:underline cursor-pointer">Explore All</span>
+          </div>
+          <div id="picks-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1 min-h-[280px]">
+            <!-- Hero items injected here by JS -->
+          </div>
+        </section>
+
+        <!-- Sponsored Card -->
+        <section id="home-sponsored-sidebar" class="w-full hidden flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-xl font-bold tracking-tight">Sponsored</h2>
+            <span class="text-[10px] font-bold text-slate-400 bg-slate-800 px-2 py-0.5 rounded">AD</span>
+          </div>
+          <div id="sponsored-container" class="flex flex-col gap-4 flex-1 min-h-[280px]">
+            <!-- Sponsored item injected here by JS -->
+          </div>
+        </section>
+      </div>
+
+      <!-- Coming Soon Showcase -->
+      <section id="home-coming-soon-section" class="hidden mb-12 animate-fade-in">
+        <div class="flex items-center justify-between mb-4 gap-3">
+          <div>
+            <h2 class="text-xl font-black flex items-center gap-2">
+<i class="ph-fill ph-calendar-star text-theme-accent"></i> Coming Soon</h2>
+            <p class="text-xs text-slate-500 mt-1">Follow upcoming releases and get notified when they launch.</p>
+          </div>
+          <span class="text-[10px] uppercase tracking-widest font-extrabold px-3 py-1.5 rounded-full border border-cyan-500/20 bg-cyan-500/10 text-theme-accent">Next up</span>
+        </div>
+        <div id="home-coming-soon-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- Continue Playing Section with pt-8 mt-6 mb-14 spacing -->
+      <section id="home-recent-section" class="hidden pt-8 mt-6 mb-14 animate-fade-in">
+        <div class="flex items-center justify-between mb-5">
+          <h2 class="text-xl font-bold flex items-center gap-2">
+            <i class="ph-fill ph-clock-counter-clockwise text-theme-accent"></i> Continue playing
+          </h2>
+          <i class="ph ph-caret-right text-slate-500"></i>
+        </div>
+        <div id="recent-container" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-4 sm:gap-5"></div>
+      </section>
+
+      <!-- AI Smart Match Section -->
+      <section id="home-smart-match-section" class="hidden mb-12 animate-fade-in">
+        <div class="flex items-center mb-4 gap-2">
+          <h2 class="text-lg font-bold">Suggested for you</h2>
+          <span class="bg-cyan-500/10 text-theme-accent px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border border-cyan-500/30">AI MATCH</span>
+        </div>
+        <div id="smart-match-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4"></div>
+      </section>
+
+      <!-- Main App Catalog Grid -->
+      <section id="home-grid-section" class="hidden pb-10">
+        <div class="flex items-center mb-4">
+          <h2 id="grid-title" class="text-lg font-bold">Top Rated Apps &amp; Games</h2>
+        </div>
+        <div id="grid-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-8 gap-4"></div>
+      </section>
+    </div>

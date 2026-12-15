@@ -1,0 +1,207 @@
+<!-- Extended Multi-Theme Selection Modal -->
+  <div id="theme-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/75 backdrop-blur-md px-4">
+    <div class="glass-panel rounded-3xl p-6 sm:p-8 max-w-5xl w-full shadow-2xl border border-cyber-border animate-zoom-in max-h-[92vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-xl font-bold text-white flex items-center gap-2">
+          <i class="ph-fill ph-paint-brush text-theme-accent"></i> UI &amp; Experience Studio
+        </h2>
+        <button data-click="closeModal" data-arg="theme-modal" class="p-2 text-slate-400 hover:text-white rounded-full">
+          <i class="ph-bold ph-x text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Complete Preset Themes Grid -->
+      <div class="mb-6">
+        <label class="block text-xs font-bold mb-3 uppercase tracking-wider text-slate-400">Theme Presets</label>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+          <button data-click="setThemeMode" data-arg="dark" class="theme-preset-btn p-3 rounded-2xl border border-slate-700/80 bg-slate-900 text-left hover:border-cyan-400 transition-all flex flex-col justify-between">
+            <span class="text-xs font-bold text-cyan-400 pointer-events-none">⚡ Cyberpunk</span>
+            <span class="text-[10px] text-slate-400 mt-1 pointer-events-none">Deep space &amp; glowing cyan</span>
+          </button>
+          
+          <button data-click="setThemeMode" data-arg="retro" class="theme-preset-btn p-3 rounded-2xl border border-pink-500/40 bg-[#120024] text-left hover:border-pink-500 transition-all flex flex-col justify-between">
+            <span class="text-xs font-bold text-pink-500 pointer-events-none">🕹️ Retro Arcade</span>
+            <span class="text-[10px] text-pink-200/70 mt-1 pointer-events-none">80s Pixel CRT &amp; Arcade</span>
+          </button>
+
+          <button data-click="setThemeMode" data-arg="sunset" class="theme-preset-btn p-3 rounded-2xl border border-orange-500/40 bg-[#18081f] text-left hover:border-orange-500 transition-all flex flex-col justify-between">
+            <span class="text-xs font-bold text-orange-400 pointer-events-none">🌅 Vaporwave</span>
+            <span class="text-[10px] text-orange-200/70 mt-1 pointer-events-none">Warm sunset &amp; neon coral</span>
+          </button>
+
+          <button data-click="setThemeMode" data-arg="matrix" class="theme-preset-btn p-3 rounded-2xl border border-emerald-500/40 bg-[#020d06] text-left hover:border-emerald-500 transition-all flex flex-col justify-between">
+            <span class="text-xs font-bold text-emerald-400 pointer-events-none">📟 Matrix Code</span>
+            <span class="text-[10px] text-emerald-200/70 mt-1 pointer-events-none">Terminal green scanlines</span>
+          </button>
+
+          <button data-click="setThemeMode" data-arg="google" class="theme-preset-btn p-3 rounded-2xl border border-emerald-600/40 bg-[#202124] text-left hover:border-emerald-500 transition-all flex flex-col justify-between">
+            <span class="text-xs font-bold text-emerald-500 pointer-events-none">🟢 Play Store</span>
+            <span class="text-[10px] text-slate-300 mt-1 pointer-events-none">Google Material Green</span>
+          </button>
+
+          <button data-click="setThemeMode" data-arg="space" class="theme-preset-btn p-3 rounded-2xl border border-indigo-500/40 bg-[#030712] text-left hover:border-indigo-500 transition-all flex flex-col justify-between">
+            <span class="text-xs font-bold text-indigo-400 pointer-events-none">🌌 Deep Space</span>
+            <span class="text-[10px] text-slate-400 mt-1 pointer-events-none">Cosmic indigo backdrop</span>
+          </button>
+
+          <button data-click="setThemeMode" data-arg="oled" class="theme-preset-btn p-3 rounded-2xl border border-zinc-800 bg-black text-left hover:border-sky-400 transition-all flex flex-col justify-between">
+            <span class="text-xs font-bold text-sky-400 pointer-events-none">🖤 Pure OLED</span>
+            <span class="text-[10px] text-slate-400 mt-1 pointer-events-none">Pitch black high contrast</span>
+          </button>
+
+          <button data-click="setThemeMode" data-arg="light" class="theme-preset-btn p-3 rounded-2xl border border-slate-200 bg-slate-100 text-left hover:border-sky-500 transition-all flex flex-col justify-between">
+            <span class="text-xs font-bold text-sky-600 pointer-events-none">☀️ Clean Light</span>
+            <span class="text-[10px] text-slate-600 mt-1 pointer-events-none">Bright minimalist surface</span>
+          </button>
+
+          <button data-click="setThemeMode" data-arg="aurora" class="theme-preset-btn p-3 rounded-2xl border border-teal-400/40 bg-[#07111f] text-left hover:border-teal-300 transition-all flex flex-col justify-between">
+            <span class="text-xs font-bold text-teal-300 pointer-events-none">🌌 Aurora Borealis</span>
+            <span class="text-[10px] text-cyan-100/70 mt-1 pointer-events-none">Northern lights in deep space</span>
+          </button>
+
+          <button data-click="setThemeMode" data-arg="ocean" class="theme-preset-btn p-3 rounded-2xl border border-sky-400/40 bg-[#04121f] text-left hover:border-sky-300 transition-all flex flex-col justify-between">
+            <span class="text-xs font-bold text-sky-300 pointer-events-none">🌊 Ocean Depths</span>
+            <span class="text-[10px] text-sky-100/70 mt-1 pointer-events-none">Cool blue glass and sea glow</span>
+          </button>
+
+          <button data-click="setThemeMode" data-arg="dracula" class="theme-preset-btn p-3 rounded-2xl border border-purple-400/40 bg-[#171321] text-left hover:border-purple-300 transition-all flex flex-col justify-between">
+            <span class="text-xs font-bold text-purple-300 pointer-events-none">🧛 Dracula</span>
+            <span class="text-[10px] text-pink-100/70 mt-1 pointer-events-none">Violet shadows and pink sparks</span>
+          </button>
+
+          <button data-click="setThemeMode" data-arg="sakura" class="theme-preset-btn p-3 rounded-2xl border border-pink-400/40 bg-[#1c101b] text-left hover:border-pink-300 transition-all flex flex-col justify-between">
+            <span class="text-xs font-bold text-pink-300 pointer-events-none">🌸 Sakura Night</span>
+            <span class="text-[10px] text-rose-100/70 mt-1 pointer-events-none">Dreamy cherry-blossom neon</span>
+          </button>
+
+          <button data-click="setThemeMode" data-arg="forest" class="theme-preset-btn p-3 rounded-2xl border border-green-400/40 bg-[#071711] text-left hover:border-green-300 transition-all flex flex-col justify-between">
+            <span class="text-xs font-bold text-green-300 pointer-events-none">🌲 Enchanted Forest</span>
+            <span class="text-[10px] text-emerald-100/70 mt-1 pointer-events-none">Deep pine and soft mint glow</span>
+          </button>
+
+          <button data-click="setThemeMode" data-arg="ember" class="theme-preset-btn p-3 rounded-2xl border border-orange-400/40 bg-[#1b1110] text-left hover:border-orange-300 transition-all flex flex-col justify-between">
+            <span class="text-xs font-bold text-orange-300 pointer-events-none">🔥 Ember Glow</span>
+            <span class="text-[10px] text-orange-100/70 mt-1 pointer-events-none">Warm firelight on charcoal</span>
+          </button>
+
+          <button data-click="setThemeMode" data-arg="midnight" class="theme-preset-btn p-3 rounded-2xl border border-indigo-400/40 bg-[#081126] text-left hover:border-indigo-300 transition-all flex flex-col justify-between">
+            <span class="text-xs font-bold text-indigo-300 pointer-events-none">🌙 Midnight Blue</span>
+            <span class="text-[10px] text-indigo-100/70 mt-1 pointer-events-none">Quiet navy with violet shimmer</span>
+          </button>
+
+          <button data-click="setThemeMode" data-arg="arctic" class="theme-preset-btn p-3 rounded-2xl border border-cyan-300/40 bg-[#091721] text-left hover:border-cyan-200 transition-all flex flex-col justify-between">
+            <span class="text-xs font-bold text-cyan-200 pointer-events-none">❄️ Arctic Glass</span>
+            <span class="text-[10px] text-cyan-50/70 mt-1 pointer-events-none">Icy cyan with frosted panels</span>
+          </button>
+
+
+          <button data-click="setThemeMode" data-arg="nebula" class="theme-preset-btn p-3 rounded-2xl border border-fuchsia-400/40 bg-gradient-to-br from-[#100d2e] to-[#32104b] text-left hover:border-fuchsia-300 transition-all flex flex-col justify-between">
+            <span class="text-xs font-bold text-fuchsia-300 pointer-events-none">🌠 Cosmic Nebula</span>
+            <span class="text-[10px] text-violet-100/75 mt-1 pointer-events-none">Starfields, violet clouds &amp; cosmic glow</span>
+          </button>
+          <button data-click="setThemeMode" data-arg="synthwave" class="theme-preset-btn p-3 rounded-2xl border border-pink-400/40 bg-gradient-to-br from-[#170c2b] to-[#4b1745] text-left hover:border-pink-300 transition-all flex flex-col justify-between">
+            <span class="text-xs font-bold text-pink-300 pointer-events-none">🌇 Neon Skyline</span>
+            <span class="text-[10px] text-fuchsia-100/75 mt-1 pointer-events-none">80s sunset, glowing grid &amp; city lights</span>
+          </button>
+          <button data-click="setThemeMode" data-arg="holographic" class="theme-preset-btn p-3 rounded-2xl border border-cyan-300/40 bg-gradient-to-br from-[#102536] via-[#30234c] to-[#4a2540] text-left hover:border-cyan-200 transition-all flex flex-col justify-between">
+            <span class="text-xs font-bold text-cyan-200 pointer-events-none">💎 Holographic</span>
+            <span class="text-[10px] text-slate-100/75 mt-1 pointer-events-none">Iridescent prism and shifting color</span>
+          </button>
+          <button data-click="setThemeMode" data-arg="toxic" class="theme-preset-btn p-3 rounded-2xl border border-lime-400/40 bg-gradient-to-br from-[#071b16] to-[#243a0b] text-left hover:border-lime-300 transition-all flex flex-col justify-between">
+            <span class="text-xs font-bold text-lime-300 pointer-events-none">☢️ Toxic Glow</span>
+            <span class="text-[10px] text-lime-100/75 mt-1 pointer-events-none">Acid green energy and digital haze</span>
+          </button>
+          <button data-click="setThemeMode" data-arg="candy" class="theme-preset-btn p-3 rounded-2xl border border-pink-300/40 bg-gradient-to-br from-[#32172e] to-[#4b2450] text-left hover:border-pink-200 transition-all flex flex-col justify-between">
+            <span class="text-xs font-bold text-pink-200 pointer-events-none">🍬 Candy Pop</span>
+            <span class="text-[10px] text-rose-100/75 mt-1 pointer-events-none">Playful pink, berry and bubblegum glow</span>
+          </button>
+          <button data-click="setThemeMode" data-arg="volcano" class="theme-preset-btn p-3 rounded-2xl border border-orange-400/40 bg-gradient-to-br from-[#230c0d] to-[#4a1c0b] text-left hover:border-orange-300 transition-all flex flex-col justify-between">
+            <span class="text-xs font-bold text-orange-200 pointer-events-none">🌋 Magma Core</span>
+            <span class="text-[10px] text-orange-100/75 mt-1 pointer-events-none">Molten orange, lava red and ash</span>
+          </button>
+          <button data-click="setThemeMode" data-arg="deepsea" class="theme-preset-btn p-3 rounded-2xl border border-teal-300/40 bg-gradient-to-br from-[#031c2d] to-[#073c43] text-left hover:border-teal-200 transition-all flex flex-col justify-between">
+            <span class="text-xs font-bold text-teal-200 pointer-events-none">🪼 Abyssal Glow</span>
+            <span class="text-[10px] text-cyan-100/75 mt-1 pointer-events-none">Bioluminescent deep-ocean atmosphere</span>
+          </button>
+          <button data-click="setThemeMode" data-arg="champagne" class="theme-preset-btn p-3 rounded-2xl border border-amber-300/40 bg-gradient-to-br from-[#211b12] to-[#49351a] text-left hover:border-amber-200 transition-all flex flex-col justify-between">
+            <span class="text-xs font-bold text-amber-200 pointer-events-none">🥂 Champagne</span>
+            <span class="text-[10px] text-yellow-100/75 mt-1 pointer-events-none">Warm gold, smoked glass and luxury</span>
+          </button>
+          <button data-click="setThemeMode" data-arg="lavender" class="theme-preset-btn p-3 rounded-2xl border border-violet-300/40 bg-gradient-to-br from-[#201633] to-[#38264c] text-left hover:border-violet-200 transition-all flex flex-col justify-between">
+            <span class="text-xs font-bold text-violet-200 pointer-events-none">🪻 Lavender Dream</span>
+            <span class="text-[10px] text-purple-100/75 mt-1 pointer-events-none">Soft lilac, dreamy violet and mist</span>
+          </button>
+          <button data-click="setThemeMode" data-arg="monochrome" class="theme-preset-btn p-3 rounded-2xl border border-slate-400/40 bg-gradient-to-br from-[#101215] to-[#30343b] text-left hover:border-slate-200 transition-all flex flex-col justify-between">
+            <span class="text-xs font-bold text-slate-100 pointer-events-none">⚫ Graphite</span>
+            <span class="text-[10px] text-slate-300/75 mt-1 pointer-events-none">Crisp monochrome and soft silver</span>
+          </button>
+
+          <button data-click="setThemeMode" data-arg="raincity" class="theme-preset-btn p-3 rounded-2xl border border-cyan-300/40 bg-gradient-to-br from-[#071528] to-[#13253d] text-left hover:border-cyan-200 transition-all flex flex-col justify-between">
+            <span class="text-xs font-bold text-cyan-200 pointer-events-none">🌧️ Rainy Cyber City</span>
+            <span class="text-[10px] text-sky-100/75 mt-1 pointer-events-none">Rain streaks, skyline silhouettes &amp; neon windows</span>
+          </button>
+          <button data-click="setThemeMode" data-arg="starship" class="theme-preset-btn p-3 rounded-2xl border border-sky-300/40 bg-gradient-to-br from-[#050a16] to-[#152b4b] text-left hover:border-sky-200 transition-all flex flex-col justify-between">
+            <span class="text-xs font-bold text-sky-200 pointer-events-none">🚀 Starship Bridge</span>
+            <span class="text-[10px] text-blue-100/75 mt-1 pointer-events-none">Cockpit grid, starfield &amp; flight-console glass</span>
+          </button>
+          <button data-click="setThemeMode" data-arg="underwaterlab" class="theme-preset-btn p-3 rounded-2xl border border-teal-300/40 bg-gradient-to-br from-[#03131f] to-[#07505a] text-left hover:border-teal-200 transition-all flex flex-col justify-between">
+            <span class="text-xs font-bold text-teal-200 pointer-events-none">🫧 Underwater Observatory</span>
+            <span class="text-[10px] text-cyan-100/75 mt-1 pointer-events-none">Caustic light rays, deep water &amp; rising bubbles</span>
+          </button>
+          <button data-click="setThemeMode" data-arg="hauntedmanor" class="theme-preset-btn p-3 rounded-2xl border border-violet-300/40 bg-gradient-to-br from-[#100b19] to-[#302044] text-left hover:border-violet-200 transition-all flex flex-col justify-between">
+            <span class="text-xs font-bold text-violet-200 pointer-events-none">🕯️ Haunted Manor</span>
+            <span class="text-[10px] text-purple-100/75 mt-1 pointer-events-none">Moonlit windows, spectral fog &amp; candlelit panels</span>
+          </button>
+          <button data-click="setThemeMode" data-arg="cloudkingdom" class="theme-preset-btn p-3 rounded-2xl border border-sky-200/40 bg-gradient-to-br from-[#1d3151] to-[#7b8fa8] text-left hover:border-sky-100 transition-all flex flex-col justify-between">
+            <span class="text-xs font-bold text-sky-100 pointer-events-none">☁️ Cloud Kingdom</span>
+            <span class="text-[10px] text-blue-50/80 mt-1 pointer-events-none">Drifting cloud banks &amp; soft sun halos</span>
+          </button>
+          <button data-click="setThemeMode" data-arg="pixelrealm" class="theme-preset-btn p-3 rounded-2xl border border-amber-300/40 bg-gradient-to-br from-[#10101b] to-[#49301d] text-left hover:border-amber-200 transition-all flex flex-col justify-between">
+            <span class="text-xs font-bold text-amber-200 pointer-events-none">🧱 Pixel Realm</span>
+            <span class="text-[10px] text-yellow-100/75 mt-1 pointer-events-none">Blocky dungeon textures &amp; arcade framing</span>
+          </button>
+          <button data-click="setThemeMode" data-arg="library" class="theme-preset-btn p-3 rounded-2xl border border-amber-200/40 bg-gradient-to-br from-[#17100d] to-[#49301d] text-left hover:border-amber-100 transition-all flex flex-col justify-between">
+            <span class="text-xs font-bold text-amber-100 pointer-events-none">📚 Enchanted Library</span>
+            <span class="text-[10px] text-yellow-50/75 mt-1 pointer-events-none">Oak shelves, brass details &amp; floating dust</span>
+          </button>
+          <button data-click="setThemeMode" data-arg="cybergarden" class="theme-preset-btn p-3 rounded-2xl border border-emerald-300/40 bg-gradient-to-br from-[#061511] to-[#0b4032] text-left hover:border-emerald-200 transition-all flex flex-col justify-between">
+            <span class="text-xs font-bold text-emerald-200 pointer-events-none">🌿 Cyber Garden</span>
+            <span class="text-[10px] text-green-100/75 mt-1 pointer-events-none">Glowing vines, botanical shadows &amp; fireflies</span>
+          </button>
+
+          <button id="theme-preset-halloween" data-click="setThemeMode" data-arg="halloween" class="theme-preset-btn p-3 rounded-2xl border border-orange-400/50 bg-gradient-to-br from-[#1b1030] to-[#321704] text-left hover:border-orange-300 transition-all flex flex-col justify-between" style="display:none">
+            <span class="text-xs font-bold text-orange-300 pointer-events-none">🎃 Halloween Night</span>
+            <span class="text-[10px] text-purple-100/75 mt-1 pointer-events-none">Haunted violet, pumpkin glow &amp; autumn embers</span>
+          </button>
+
+          <button id="theme-preset-christmas" data-click="setThemeMode" data-arg="christmas" class="theme-preset-btn p-3 rounded-2xl border border-amber-300/50 bg-gradient-to-br from-emerald-950 to-rose-950 text-left hover:border-amber-200 transition-all flex flex-col justify-between" style="display:none">
+            <span class="text-xs font-bold text-amber-200 pointer-events-none">🎄 Christmas Wonderland</span>
+            <span class="text-[10px] text-emerald-50/75 mt-1 pointer-events-none">Evergreen, cranberry, gold &amp; falling snow</span>
+          </button>
+        </div>
+        <p class="mt-3 text-[10px] leading-relaxed text-slate-500">Explore 34+ looks, from scenic worlds and animated environments to classic presets. 🎃 Halloween opens for admins September 7 and everyone September 11. 🎄 Christmas opens for admins November 1 and everyone November 5. Holiday themes disappear after the holiday.</p>
+      </div>
+
+      <!-- Custom Accent Palette Color Picker -->
+      <div class="mb-2">
+        <label class="block text-xs font-bold mb-3 uppercase tracking-wider text-slate-400">Accent Colors</label>
+        <div class="flex gap-3 justify-between">
+          <button data-click="setThemeAccent" data-arg="cyan" class="accent-btn w-9 h-9 rounded-full bg-[#00f2fe] hover:scale-110 transition-all shadow-md"></button>
+          <button data-click="setThemeAccent" data-arg="rose" class="accent-btn w-9 h-9 rounded-full bg-[#ff007f] hover:scale-110 transition-all shadow-md"></button>
+          <button data-click="setThemeAccent" data-arg="emerald" class="accent-btn w-9 h-9 rounded-full bg-[#00ff66] hover:scale-110 transition-all shadow-md"></button>
+          <button data-click="setThemeAccent" data-arg="amber" class="accent-btn w-9 h-9 rounded-full bg-[#f97316] hover:scale-110 transition-all shadow-md"></button>
+          <button data-click="setThemeAccent" data-arg="indigo" class="accent-btn w-8 h-8 rounded-full bg-[#6366f1] hover:scale-110 transition-all shadow-md"></button>
+        </div>
+      </div>
+      <div class="mt-6 rounded-2xl border border-cyan-500/20 bg-cyan-500/5 p-4">
+        <div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-xl bg-cyan-400/10 text-cyan-300 flex items-center justify-center shrink-0"><i class="ph-fill ph-hard-drives text-xl"></i></div>
+<div class="min-w-0 flex-1">
+<h3 class="font-black text-white">Offline Store &amp; Storage</h3>
+<p class="text-xs text-slate-400 mt-1">Save the public catalogue and common site assets locally for faster repeat visits, browse cached listings offline, and manage space used by this browser.</p>
+</div>
+</div>
+        <button data-click="openStorageManager" class="mt-3 w-full rounded-xl bg-cyan-300 px-4 py-2.5 text-sm font-black text-slate-950 hover:bg-cyan-200"><i class="ph-bold ph-hard-drives mr-1"></i> Open Storage Manager</button>
+      </div>
+    </div>
+  </div>

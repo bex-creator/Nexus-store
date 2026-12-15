@@ -1,0 +1,26 @@
+<!-- Mobile Bottom Navigation Dock -->
+  <nav class="sm:hidden fixed bottom-0 inset-x-0 z-50 glass-panel border-t border-cyber-border pb-2 pt-1 shadow-2xl">
+    <div class="flex items-center justify-around h-14">
+      <button data-click="navigate" data-arg="home" class="flex flex-col items-center justify-center w-full h-full text-theme-accent">
+        <i class="ph-fill ph-game-controller text-xl"></i>
+        <span class="text-[10px] font-bold mt-0.5">Games</span>
+      </button>
+      <button data-click="navigate" data-arg="leaderboard" class="flex flex-col items-center justify-center w-full h-full text-slate-400 hover:text-theme-accent">
+        <i class="ph-fill ph-trophy text-xl"></i>
+        <span class="text-[10px] font-bold mt-0.5">Top Charts</span>
+      </button>
+      <button data-click="navigate" data-arg="events" class="flex flex-col items-center justify-center w-full h-full text-slate-400 hover:text-theme-accent" aria-label="Game Creation Events">
+        <i class="ph-fill ph-trophy text-xl"></i>
+        <span class="text-[10px] font-bold mt-0.5">Events</span>
+      </button>
+      <button data-click="handlePublishClick" class="flex flex-col items-center justify-center w-full h-full text-slate-400 hover:text-theme-accent">
+         <div class="bg-theme-accent text-black w-9 h-9 rounded-full flex items-center justify-center shadow-lg font-bold">
+           <i class="ph-bold ph-plus text-lg"></i>
+         </div>
+      </button>
+      <button data-click="profileLink" class="flex flex-col items-center justify-center w-full h-full text-slate-400 hover:text-theme-accent">
+        <i class="ph-fill ph-user text-xl"></i>
+        <span class="text-[10px] font-bold mt-0.5">Profile</span>
+      </button>
+    </div>
+  </nav>

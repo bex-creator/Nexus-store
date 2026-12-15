@@ -1,0 +1,371 @@
+<!-- NEXUS HUB: LIBRARY, GIFTS, COLLABORATIVE STUDIO, BETA TESTING, BACKUPS -->
+    <div id="view-hub" class="view-section hidden animate-fade-in">
+      <div class="max-w-7xl mx-auto space-y-6">
+        <section class="rounded-3xl border border-cyan-500/20 bg-gradient-to-br from-cyan-950/50 via-slate-900 to-indigo-950/40 p-5 sm:p-7">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+<p class="text-[10px] uppercase font-black tracking-[.22em] text-cyan-300 mb-2">Your workspace</p>
+<h1 class="text-3xl sm:text-4xl font-black text-white">My Nexus Hub</h1>
+<p class="text-sm text-slate-400 mt-2 max-w-2xl">Your apps, gifts, shared creator projects, beta tests, and recovery backups — all in one place.</p>
+</div>
+            <div class="flex flex-wrap gap-2">
+<button data-click="navigate" data-arg="home" class="rounded-full border border-slate-700 px-4 py-2.5 text-sm font-bold text-slate-300 hover:bg-slate-800"><i class="ph-bold ph-storefront mr-1"></i> Browse Store</button><button data-click="navigate" data-arg="upload" class="rounded-full bg-cyan-300 text-slate-950 px-4 py-2.5 text-sm font-black hover:bg-cyan-200"><i class="ph-bold ph-plus mr-1"></i> Publish</button>
+</div>
+          </div>
+        </section>
+        <div id="nexus-hub-auth-required" class="hidden rounded-3xl border border-slate-700 bg-slate-900/70 p-8 text-center">
+<i class="ph-fill ph-lock-key text-4xl text-cyan-300"></i><h2 class="text-2xl font-black mt-3">Sign in to use My Nexus Hub</h2>
+<p class="text-sm text-slate-400 mt-2">Your library, gifts, studio projects, beta invitations, and backups are linked to your account.</p>
+<button data-click="showOnboarding" class="mt-5 rounded-full bg-cyan-300 text-slate-950 px-5 py-2.5 font-black">Sign in / Create account</button>
+</div>
+        <div id="nexus-hub-content" class="hidden space-y-5">
+          <div class="flex gap-2 overflow-x-auto hide-scrollbar pb-1">
+            <button data-click="switchNexusHubTab" data-arg="library" id="nexus-hub-btn-library" class="rounded-full px-4 py-2.5 text-sm font-black whitespace-nowrap bg-cyan-300 text-slate-950"><i class="ph-fill ph-books mr-1"></i> My Library</button>
+            <button data-click="switchNexusHubTab" data-arg="gifts" id="nexus-hub-btn-gifts" class="rounded-full px-4 py-2.5 text-sm font-bold whitespace-nowrap border border-slate-700 text-slate-300 hover:bg-slate-800"><i class="ph-fill ph-gift mr-1"></i> Gift Apps</button>
+            <button data-click="switchNexusHubTab" data-arg="studio" id="nexus-hub-btn-studio" class="rounded-full px-4 py-2.5 text-sm font-bold whitespace-nowrap border border-slate-700 text-slate-300 hover:bg-slate-800"><i class="ph-fill ph-code mr-1"></i> Studio Code</button>
+            <button data-click="switchNexusHubTab" data-arg="beta" id="nexus-hub-btn-beta" class="rounded-full px-4 py-2.5 text-sm font-bold whitespace-nowrap border border-slate-700 text-slate-300 hover:bg-slate-800"><i class="ph-fill ph-flask mr-1"></i> Beta Testing</button>
+            <button data-click="switchNexusHubTab" data-arg="backups" id="nexus-hub-btn-backups" class="rounded-full px-4 py-2.5 text-sm font-bold whitespace-nowrap border border-slate-700 text-slate-300 hover:bg-slate-800"><i class="ph-fill ph-cloud-arrow-up mr-1"></i> Backups</button>
+            <button data-click="switchNexusHubTab" data-arg="notifications" id="nexus-hub-btn-notifications" class="rounded-full px-4 py-2.5 text-sm font-bold whitespace-nowrap border border-slate-700 text-slate-300 hover:bg-slate-800"><i class="ph-fill ph-bell-ringing mr-1"></i> App Notifications</button>
+          </div>
+
+          <section id="nexus-hub-panel-library" class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+<div>
+<h2 class="text-2xl font-black">My App Library</h2>
+<p class="text-sm text-slate-400 mt-1">Purchased, installed, favorited, recently opened, and published apps together.</p>
+</div>
+<button data-click="renderHubLibrary" class="rounded-xl border border-slate-700 px-3 py-2 text-xs font-bold text-slate-300"><i class="ph-bold ph-arrows-clockwise mr-1"></i> Refresh</button>
+</div>
+            <div class="flex flex-wrap gap-2">
+<button data-click="filterHubLibrary" data-arg="all" class="hub-library-filter rounded-full px-3 py-1.5 text-xs font-bold bg-slate-700 text-white">All</button><button data-click="filterHubLibrary" data-arg="owned" class="hub-library-filter rounded-full px-3 py-1.5 text-xs font-bold border border-slate-700 text-slate-300">Owned</button><button data-click="filterHubLibrary" data-arg="installed" class="hub-library-filter rounded-full px-3 py-1.5 text-xs font-bold border border-slate-700 text-slate-300">Installed</button><button data-click="filterHubLibrary" data-arg="favorites" class="hub-library-filter rounded-full px-3 py-1.5 text-xs font-bold border border-slate-700 text-slate-300">Favorites</button><button data-click="filterHubLibrary" data-arg="recent" class="hub-library-filter rounded-full px-3 py-1.5 text-xs font-bold border border-slate-700 text-slate-300">Recent</button>
+</div>
+            <div id="nexus-hub-library-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+          </section>
+
+          <section id="nexus-hub-panel-gifts" class="hidden space-y-5">
+            <div>
+<h2 class="text-2xl font-black">Gift an App</h2>
+<p class="text-sm text-slate-400 mt-1">Purchase an eligible paid app for another existing Nexus Store account. The recipient accepts the gift before it is added to their library.</p>
+</div>
+            <form data-submit="sendAppGift" id="nexus-gift-form" class="rounded-2xl border border-pink-500/20 bg-pink-500/5 p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="md:col-span-2">
+<label for="nexus-gift-app" class="block text-xs font-bold text-slate-300 mb-1.5">Paid app</label><select id="nexus-gift-app" required class="w-full rounded-xl border border-slate-700 bg-slate-950 text-white px-3 py-3 text-sm"><option value="">Choose an app…</option></select>
+</div>
+              <div>
+<label for="nexus-gift-email" class="block text-xs font-bold text-slate-300 mb-1.5">Recipient's exact account email</label><input id="nexus-gift-email" type="email" required maxlength="254" autocomplete="off" class="w-full rounded-xl border border-slate-700 bg-slate-950 text-white px-3 py-3 text-sm" placeholder="friend@example.com">
+</div>
+              <div>
+<label for="nexus-gift-note" class="block text-xs font-bold text-slate-300 mb-1.5">Optional note</label><input id="nexus-gift-note" maxlength="180" class="w-full rounded-xl border border-slate-700 bg-slate-950 text-white px-3 py-3 text-sm" placeholder="Hope you enjoy it!">
+</div>
+              <div class="md:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<p id="nexus-gift-price" class="text-sm text-slate-400">Select an app to see its current price.</p>
+<button type="submit" class="rounded-full bg-pink-400 hover:bg-pink-300 px-5 py-3 text-sm font-black text-slate-950"><i class="ph-fill ph-gift mr-1"></i> Purchase &amp; Send Gift</button>
+</div>
+            </form>
+            <div>
+<div class="flex items-center justify-between gap-3 mb-3">
+<h3 class="text-lg font-black">Gift history</h3>
+<button data-click="refreshHubGifts" class="text-xs font-bold text-cyan-300">Refresh</button>
+</div>
+<div id="nexus-gift-history" class="space-y-2"><p class="text-sm text-slate-500">Load your gift history.</p></div>
+</div>
+          </section>
+
+          <section id="nexus-hub-panel-studio" class="hidden">
+            <div id="studio-entry-screen" class="min-h-[68vh] overflow-hidden rounded-3xl border border-cyan-400/15 bg-[#080e1b] text-white relative">
+              <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse at 12% 8%,rgba(34,211,238,.18),transparent 35%),radial-gradient(ellipse at 88% 32%,rgba(139,92,246,.17),transparent 37%),linear-gradient(135deg,#081323,#10152a 58%,#090d18)"></div>
+              <div class="relative p-7 sm:p-12 min-h-[68vh] flex flex-col justify-center max-w-5xl">
+                <div class="inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-1.5 text-[11px] uppercase tracking-[.18em] font-black text-cyan-200 w-fit">
+<i class="ph-fill ph-users-three"></i> Nexus Studio · Real-time collaboration</div>
+                <h2 class="text-4xl sm:text-6xl font-black tracking-tight mt-5">Build together.</h2>
+                <p class="text-slate-300 text-base sm:text-lg max-w-2xl mt-4 leading-relaxed">A full-screen workspace for HTML, CSS, and JavaScript powered by the Monaco editor. Edit with your team, preview on any device, debug with a live console, get help from the AI Copilot, and share a link in one click.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-8 max-w-3xl">
+                  <div class="rounded-2xl bg-white/[.045] border border-white/10 p-4">
+<i class="ph-fill ph-code text-cyan-300 text-2xl"></i><div class="font-bold mt-3">Pro editor</div>
+<p class="text-xs text-slate-400 mt-1">Monaco editor, IntelliSense, formatting and diffs.</p>
+</div>
+                  <div class="rounded-2xl bg-white/[.045] border border-white/10 p-4">
+<i class="ph-fill ph-broadcast text-emerald-300 text-2xl"></i><div class="font-bold mt-3">Live team sync</div>
+<p class="text-xs text-slate-400 mt-1">Realtime code updates and collaborator presence.</p>
+</div>
+                  <div class="rounded-2xl bg-white/[.045] border border-white/10 p-4">
+<i class="ph-fill ph-sidebar-simple text-violet-300 text-2xl"></i><div class="font-bold mt-3">Preview &amp; Copilot</div>
+<p class="text-xs text-slate-400 mt-1">Device frames, console, AI edits, templates and share links.</p>
+</div>
+                </div>
+                <div class="flex flex-wrap items-center gap-4 mt-9">
+<button data-click="enterNexusStudio" class="inline-flex items-center gap-2 rounded-xl bg-cyan-300 hover:bg-cyan-200 text-slate-950 px-6 py-3.5 font-black shadow-lg shadow-cyan-950/30"><i class="ph-bold ph-arrow-right text-lg"></i> Enter Studio</button><span class="text-xs text-slate-500">Sign in to create a project or open a shared workspace.</span>
+</div>
+                <p id="studio-entry-status" class="text-xs text-slate-500 mt-5" aria-live="polite">Your projects load after entering the workspace.</p>
+              </div>
+            </div>
+            <div id="studio-workbench-content" class="hidden">
+              <header id="studio-fullscreen-toolbar" class="flex items-center gap-2 sm:gap-3 px-3 sm:px-5 border-b border-white/10 bg-[#0a1020]/95">
+                <button data-click="nexusStudioShowDrawer" data-arg="projects" class="studio-toolbar-btn" title="Projects and files"><i class="ph-bold ph-sidebar-simple"></i><span>Projects</span></button>
+                <div class="w-px h-7 bg-white/10"></div>
+                <div class="min-w-0 flex-1">
+<div id="studio-fullscreen-project-name" class="font-black text-sm sm:text-base truncate">Nexus Studio</div>
+<div id="studio-fullscreen-sync-state" class="text-[10px] text-slate-400 truncate">Connect to a project to start</div>
+</div>
+                <div id="studio-live-presence" class="hidden md:flex items-center gap-1.5 text-[10px] text-emerald-200 rounded-full border border-emerald-400/15 bg-emerald-400/5 px-2.5 py-1" aria-live="polite">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span> Connecting</div>
+                <button data-click="nexusStudioShowDrawer" data-arg="team" class="studio-toolbar-icon" title="Team and collaborators" aria-label="Team and collaborators"><i class="ph-bold ph-users-three"></i></button>
+                <button data-click="nexusStudioShowDrawer" data-arg="tools" class="studio-toolbar-icon" title="Project tools" aria-label="Project tools"><i class="ph-bold ph-squares-four"></i></button>
+                <button data-click="toggleNexusStudioPreviewFocus" class="studio-toolbar-icon" title="Focus preview" aria-label="Focus preview"><i class="ph-bold ph-browser"></i></button>
+                <button data-click="exitNexusStudio" class="studio-toolbar-icon studio-exit-btn" title="Exit Studio" aria-label="Exit Studio"><i class="ph-bold ph-x"></i></button>
+              </header>
+              <div id="studio-drawer-backdrop" class="hidden" data-click="closeStudioDrawer" aria-hidden="true"></div>
+              <aside id="studio-left-drawer" class="studio-slideout studio-slideout-left" aria-label="Projects and files"><div class="studio-drawer-heading">
+<div>
+<div class="font-black">Projects &amp; Files</div>
+<div class="text-[10px] text-slate-500 mt-1">Open or create a workspace</div>
+</div>
+<button data-click="closeStudioDrawer" class="studio-toolbar-icon" title="Close menu"><i class="ph-bold ph-x"></i></button>
+</div>
+<div id="studio-drawer-projects-slot" class="studio-drawer-content"></div></aside>
+              <aside id="studio-right-drawer" class="studio-slideout studio-slideout-right" aria-label="Team and project tools"><div class="studio-drawer-heading">
+<div class="font-black">Workspace</div>
+<button data-click="closeStudioDrawer" class="studio-toolbar-icon" title="Close menu"><i class="ph-bold ph-x"></i></button>
+</div>
+<div class="flex gap-2 px-4 pb-3">
+<button data-click="nexusStudioShowDrawer" data-arg="team" id="studio-drawer-tab-team" class="studio-drawer-tab">Team</button><button data-click="nexusStudioShowDrawer" data-arg="tools" id="studio-drawer-tab-tools" class="studio-drawer-tab">Tools</button>
+</div>
+<div id="studio-drawer-team-slot" class="studio-drawer-content hidden"></div>
+<div id="studio-drawer-tools-slot" class="studio-drawer-content hidden"></div></aside>
+            <div class="hidden" aria-hidden="true">
+<h2>Collaborative Studio Code</h2>
+<p>Create and edit web projects collaboratively.</p>
+</div>
+            <div class="nexus-studio-layout grid grid-cols-1 xl:grid-cols-[300px_minmax(0,1fr)] gap-4">
+              <aside class="space-y-4">
+                <form data-submit="createStudioWorkspace" class="rounded-2xl border border-cyan-500/20 bg-cyan-500/5 p-4 space-y-3">
+<h3 class="font-black">New project</h3>
+<input id="studio-new-project-name" required maxlength="70" class="w-full rounded-xl border border-slate-700 bg-slate-950 text-white px-3 py-2.5 text-sm" placeholder="Project name"><div class="flex gap-2"><select id="studio-new-project-template" aria-label="Starter template" class="min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-950 text-white px-3 py-2.5 text-sm"><option value="starter">Starter</option></select><button type="button" id="studio-browse-templates" class="rounded-xl border border-slate-700 px-3 py-2.5 text-xs font-bold text-slate-300 hover:bg-slate-800" title="Browse the template gallery"><i class="ph-bold ph-squares-four"></i></button></div><button class="w-full rounded-xl bg-cyan-300 px-4 py-2.5 text-sm font-black text-slate-950">Create workspace</button>
+</form>
+                <div class="rounded-2xl border border-slate-700 bg-slate-900/60 p-4">
+<div class="flex items-center justify-between gap-2 mb-3">
+<h3 class="font-black">Your studio projects</h3>
+<button data-click="refreshStudioWorkspaceList" class="text-cyan-300" title="Refresh projects"><i class="ph-bold ph-arrows-clockwise"></i></button>
+</div>
+<div id="studio-workspace-list" class="space-y-2"><p class="text-xs text-slate-500">Loading projects…</p></div>
+</div>
+                <div class="rounded-2xl border border-slate-700 bg-slate-900/60 p-4">
+<h3 class="font-black mb-2">Import your published code</h3>
+<select id="studio-import-app" class="w-full rounded-xl border border-slate-700 bg-slate-950 text-white px-3 py-2.5 text-xs"><option value="">Choose one of your HTML apps…</option></select><button data-click="importAppToStudio" class="mt-2 w-full rounded-xl border border-slate-700 px-3 py-2 text-xs font-bold">Load into editor</button>
+</div>
+              </aside>
+              <div class="space-y-4 min-w-0 nexus-studio-main">
+                <div id="studio-editor-empty" class="rounded-2xl border border-dashed border-slate-700 p-8 text-center">
+<i class="ph-fill ph-code text-4xl text-cyan-300"></i><h3 class="font-black text-lg mt-2">Open or create a project</h3>
+<p class="text-sm text-slate-500 mt-1">Your editor and team controls will appear here.</p>
+</div>
+                <div id="studio-editor-shell" class="hidden space-y-4 nexus-studio-editor-shell">
+                  <div class="rounded-2xl border border-slate-700 bg-slate-900/70 p-3 sm:p-4 nexus-studio-projectbar">
+<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+<div class="min-w-0">
+<p class="text-[10px] uppercase tracking-widest font-black text-cyan-300">Shared project</p>
+<h3 id="studio-active-title" class="text-xl font-black break-words">Project</h3>
+<p id="studio-active-meta" class="text-xs text-slate-500 mt-1">Autosave ready</p>
+</div>
+<div class="flex flex-wrap gap-2">
+<button data-click="runStudioPreview" class="rounded-xl bg-emerald-400 px-3 py-2 text-xs font-black text-slate-950"><i class="ph-fill ph-play mr-1"></i> Preview</button><button data-click="saveStudioCodeNow" class="rounded-xl border border-cyan-500/30 px-3 py-2 text-xs font-bold text-cyan-200">Save now</button><button data-click="downloadStudioCode" class="rounded-xl border border-slate-700 px-3 py-2 text-xs font-bold text-slate-200">Export HTML</button>
+</div>
+</div>
+<div id="studio-save-status" class="text-xs text-slate-500 mt-3" aria-live="polite">Select a project.</div>
+<div id="studio-remote-change" class="hidden mt-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200 flex items-center justify-between gap-2">
+<span>A teammate changed the source while you were editing. Load latest, or confirm to keep yours.</span><div class="flex items-center gap-3 shrink-0">
+<button data-click="loadRemoteStudioCode" class="underline font-black">Load latest</button><button data-click="keepLocalStudioCode" class="underline font-black text-amber-100">Keep mine</button>
+</div>
+</div>
+</div>
+                  <div class="grid grid-cols-1 2xl:grid-cols-2 gap-4 nexus-studio-editor-preview-grid">
+                    <div class="rounded-2xl border border-slate-700 overflow-hidden nexus-studio-code-panel">
+<div class="flex items-center justify-between gap-3 bg-slate-900 px-4 py-3 border-b border-slate-700">
+<h4 class="font-black text-sm">
+<i class="ph-bold ph-code mr-1 text-cyan-300"></i> HTML / CSS / JS</h4>
+<span class="text-[10px] text-slate-500">Live · autosaves</span>
+</div>
+<div id="studio-collaborator-activity" class="studio-collaborator-activity" aria-live="polite"><span class="studio-collab-muted">Open a shared project to see your team here.</span></div>
+<div class="nexus-studio-editor-area">
+<textarea id="studio-code-editor" disabled spellcheck="false" autocapitalize="off" autocomplete="off" class="w-full h-[420px] resize-y bg-[#07111e] text-emerald-100 font-mono text-xs sm:text-sm leading-6 p-4 outline-none" placeholder="Open a project to start coding"></textarea><div id="studio-remote-cursors" class="studio-remote-cursors" aria-hidden="true"></div>
+</div>
+</div>
+                    <div class="rounded-2xl border border-slate-700 overflow-hidden">
+<div class="flex items-center justify-between bg-slate-900 px-4 py-3 border-b border-slate-700">
+<h4 class="font-black text-sm">
+<i class="ph-fill ph-browser mr-1 text-emerald-300"></i> Live Preview</h4>
+<span class="text-[10px] text-slate-500">Sandboxed</span>
+</div>
+<iframe id="studio-live-preview" title="Studio live code preview" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-downloads" class="w-full h-[420px] bg-white" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;body style='font-family:sans-serif;padding:24px;color:#334155'&gt;Preview appears here.&lt;/body&gt;&lt;/html&gt;"></iframe>
+</div>
+                  </div>
+                  <div id="studio-team-panel" class="rounded-2xl border border-violet-500/20 bg-violet-500/5 p-4">
+<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+<div>
+<h4 class="font-black">
+<i class="ph-fill ph-users-three text-violet-300 mr-1"></i> Studio team</h4>
+<p class="text-xs text-slate-400 mt-1">Invite an existing developer by their exact account email. Choose Developer, Tester, or Viewer; only the owner can manage roles.</p>
+</div>
+<span id="studio-owner-badge" class="rounded-full border border-violet-500/30 px-3 py-1 text-[10px] font-black text-violet-200">Owner</span>
+</div>
+<form data-submit="inviteStudioDeveloper" class="flex flex-col sm:flex-row gap-2 mt-4">
+<input id="studio-invite-email" type="email" required maxlength="254" autocomplete="off" placeholder="developer@example.com" class="min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-950 text-white px-3 py-2.5 text-sm"><select id="studio-invite-role" class="rounded-xl border border-slate-700 bg-slate-950 text-white px-3 py-2.5 text-xs"><option value="developer">Developer · edit code</option>
+<option value="tester">Tester · preview/review</option>
+<option value="viewer">Viewer · read only</option></select><button class="rounded-xl bg-violet-400 px-4 py-2.5 text-xs font-black text-slate-950">Invite developer</button>
+</form>
+<div id="studio-team-members" class="flex flex-wrap gap-2 mt-3"></div>
+<p class="text-[11px] text-slate-500 mt-3">Live sync uses Firebase Realtime Database while this workspace is open. Role permissions control who can edit; overlapping changes show a conflict prompt rather than silently overwriting unsaved text.</p>
+</div>
+                  <section class="rounded-2xl border border-cyan-500/20 bg-cyan-500/5 p-4 sm:p-5 space-y-5" id="studio-toolkit">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+<div>
+<p class="text-[10px] uppercase tracking-widest font-black text-cyan-300">Studio 2.0</p>
+<h3 class="text-xl font-black">Project Toolkit</h3>
+<p class="text-xs text-slate-400 mt-1">Shared project metadata is written only when you click an action. Code checkpoints and notification preferences stay local to this browser.</p>
+</div>
+<span id="studio-role-status" class="rounded-full border border-cyan-500/25 px-3 py-1 text-[10px] font-black text-cyan-200">Project member</span>
+</div>
+                    <section id="studio-project-docs-card" class="rounded-2xl border border-sky-400/20 bg-gradient-to-br from-sky-400/[.07] via-white/[.02] to-indigo-400/[.04] p-4 space-y-3">
+                      <div class="flex flex-wrap items-start justify-between gap-3">
+<div class="min-w-0"><div class="flex items-center gap-2">
+<span class="grid h-9 w-9 place-items-center rounded-xl border border-sky-300/20 bg-sky-300/10 text-sky-200"><i class="ph-fill ph-files text-lg"></i></span><div>
+<h4 class="font-black">Project Docs</h4>
+<p class="text-[11px] text-slate-400 mt-0.5">Shared README and implementation notes · live sync</p>
+</div>
+</div></div>
+<span id="studio-docs-sync-state" class="rounded-full border border-white/10 px-2.5 py-1 text-[10px] text-slate-400">Waiting for project</span>
+</div>
+                      <textarea id="studio-docs-editor" maxlength="60000" rows="8" spellcheck="true" class="w-full min-h-[180px] resize-y rounded-xl border border-slate-700 bg-[#07111e] text-slate-100 font-mono text-xs leading-relaxed p-3 outline-none focus:border-sky-400/60" placeholder="Write README and implementation notes in Markdown."></textarea>
+                      <div id="studio-docs-save-status" class="text-[10px] text-slate-500" aria-live="polite">Open a project to edit documentation.</div>
+                      <div id="studio-docs-remote-change" class="hidden rounded-xl border border-amber-400/25 bg-amber-400/[.06] p-3 text-xs text-amber-100">
+<p>A teammate updated these docs while you had unsaved edits.</p>
+<div class="flex flex-wrap gap-3 mt-2">
+<button data-click="loadRemoteStudioDocs" class="font-bold underline">Load latest</button><button data-click="keepLocalStudioDocs" class="font-bold underline">Keep mine</button>
+</div>
+</div>
+                      <div class="flex flex-wrap gap-2">
+<button data-click="saveStudioProjectDocs" class="rounded-xl bg-sky-300 px-3 py-2 text-xs font-black text-slate-950"><i class="ph-bold ph-floppy-disk mr-1"></i>Save docs</button><button data-click="fillStudioReadmeTemplate" class="rounded-xl border border-slate-700 px-3 py-2 text-xs font-bold">README template</button><button data-click="downloadStudioProjectReadme" class="rounded-xl border border-slate-700 px-3 py-2 text-xs font-bold"><i class="ph-bold ph-download-simple mr-1"></i>Export .md</button><button data-click="openStudioDocsInNexusDocs" class="rounded-xl border border-indigo-400/30 bg-indigo-400/10 px-3 py-2 text-xs font-bold text-indigo-100"><i class="ph-fill ph-file-text mr-1"></i>Open in Nexus Docs</button><button data-click="importNexusDocsInboxToStudio" class="rounded-xl border border-slate-700 px-3 py-2 text-xs font-bold">Import from Docs</button>
+</div>
+                      <p class="text-[10px] leading-relaxed text-slate-500">Documentation is stored beside the shared project in Realtime Database. Saves happen after a typing pause, not on every keystroke. Nexus Docs needs the included Nexus Connect receiver script to accept or send documents.</p>
+                    </section>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-2">
+                      <button data-click="saveStudioVersionCheckpoint" class="rounded-xl border border-slate-700 bg-slate-950/70 p-3 text-left text-xs font-bold hover:border-cyan-400"><i class="ph-bold ph-git-commit text-cyan-300 text-lg block mb-1"></i>Save checkpoint</button>
+                      <button data-click="toggleStudioVersions" class="rounded-xl border border-slate-700 bg-slate-950/70 p-3 text-left text-xs font-bold hover:border-cyan-400"><i class="ph-bold ph-clock-counter-clockwise text-cyan-300 text-lg block mb-1"></i>Version history</button>
+                      <button data-click="prepareStudioPublish" class="rounded-xl border border-slate-700 bg-slate-950/70 p-3 text-left text-xs font-bold hover:border-emerald-400"><i class="ph-bold ph-rocket-launch text-emerald-300 text-lg block mb-1"></i>Prepare release</button>
+                      <button data-click="saveStudioStage" class="rounded-xl border border-slate-700 bg-slate-950/70 p-3 text-left text-xs font-bold hover:border-violet-400"><i class="ph-bold ph-flask text-violet-300 text-lg block mb-1"></i>Save staging build</button>
+                      <button data-click="previewStudioStage" class="rounded-xl border border-slate-700 bg-slate-950/70 p-3 text-left text-xs font-bold hover:border-violet-400"><i class="ph-bold ph-play-circle text-violet-300 text-lg block mb-1"></i>Preview staging</button>
+                    </div>
+                    <div id="studio-version-history" class="hidden rounded-xl border border-slate-700 bg-slate-950/60 p-3 space-y-2"></div>
+                    <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+                      <div class="rounded-2xl border border-slate-700 bg-slate-950/40 p-4 space-y-3">
+                        <div>
+<h4 class="font-black">
+<i class="ph-fill ph-kanban text-cyan-300 mr-1"></i> Team task board</h4>
+<p class="text-[11px] text-slate-500 mt-1">Up to 40 small task cards, stored on the existing workspace document.</p>
+</div>
+                        <form data-submit="createStudioTask" class="flex flex-col sm:flex-row gap-2">
+<input id="studio-task-title" required maxlength="120" class="min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-950 text-white px-3 py-2.5 text-xs" placeholder="Add a task…"><select id="studio-task-assignee" class="rounded-xl border border-slate-700 bg-slate-950 text-white px-3 py-2.5 text-xs"><option value="">Unassigned</option></select><button class="rounded-xl bg-cyan-300 text-slate-950 px-3 py-2.5 text-xs font-black">Add</button>
+</form>
+                        <div id="studio-task-list" class="space-y-2"><p class="text-xs text-slate-500">Open a project to view tasks.</p></div>
+                      </div>
+                      <div class="rounded-2xl border border-slate-700 bg-slate-950/40 p-4 space-y-3">
+                        <div>
+<h4 class="font-black">
+<i class="ph-fill ph-git-pull-request text-violet-300 mr-1"></i> Code review requests</h4>
+<p class="text-[11px] text-slate-500 mt-1">Requests store summaries and feedback, not duplicate copies of your source code.</p>
+</div>
+                        <input id="studio-review-note" maxlength="180" class="w-full rounded-xl border border-slate-700 bg-slate-950 text-white px-3 py-2.5 text-xs" placeholder="What should teammates review? (optional)"><button data-click="requestStudioReview" class="rounded-xl border border-violet-500/30 bg-violet-500/10 text-violet-200 px-3 py-2 text-xs font-black">Request review of current edits</button>
+                        <div id="studio-review-list" class="space-y-2"><p class="text-xs text-slate-500">No review requests yet.</p></div>
+                      </div>
+                    </div>
+                    <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+                      <div class="rounded-2xl border border-slate-700 bg-slate-950/40 p-4 space-y-3">
+                        <div>
+<h4 class="font-black">
+<i class="ph-fill ph-folder-notch-open text-amber-300 mr-1"></i> Shared asset links</h4>
+<p class="text-[11px] text-slate-500 mt-1">Store references to hosted assets instead of uploading large files to Firestore. Up to 20 URLs.</p>
+</div>
+                        <form data-submit="addStudioAsset" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+<input id="studio-asset-label" required maxlength="60" class="rounded-xl border border-slate-700 bg-slate-950 text-white px-3 py-2.5 text-xs" placeholder="Asset name"><input id="studio-asset-url" required type="url" maxlength="500" class="rounded-xl border border-slate-700 bg-slate-950 text-white px-3 py-2.5 text-xs" placeholder="https://…"><button class="sm:col-span-2 rounded-xl border border-slate-700 px-3 py-2 text-xs font-bold">Add shared asset link</button>
+</form>
+                        <div id="studio-asset-list" class="space-y-2"><p class="text-xs text-slate-500">No shared asset links yet.</p></div>
+                      </div>
+                      <div class="rounded-2xl border border-slate-700 bg-slate-950/40 p-4 space-y-3">
+                        <div>
+<h4 class="font-black">
+<i class="ph-fill ph-globe-hemisphere-west text-emerald-300 mr-1"></i> Listing demos &amp; public stats</h4>
+<p class="text-[11px] text-slate-500 mt-1">Configure one of your existing apps. Each save makes one small update to that app's document.</p>
+</div>
+                        <select id="studio-feature-app-select" class="w-full rounded-xl border border-slate-700 bg-slate-950 text-white px-3 py-2.5 text-xs"><option value="">Choose one of your published apps…</option></select>
+                        <label class="block text-xs font-bold text-slate-300">Interactive demo URL</label><input id="studio-demo-url" type="url" maxlength="500" class="w-full rounded-xl border border-slate-700 bg-slate-950 text-white px-3 py-2.5 text-xs" placeholder="https://your-demo.example"><button data-click="saveStudioDemoUrl" class="w-full rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-200 px-3 py-2 text-xs font-black">Save demo link</button>
+                        <label class="flex items-center gap-2 text-xs text-slate-300"><input id="studio-public-stats-enabled" type="checkbox" class="accent-cyan-400"> Show public stats (recorded purchases, rating and releases)</label><button data-click="saveStudioPublicStats" class="w-full rounded-xl border border-slate-700 px-3 py-2 text-xs font-black">Save statistics setting</button>
+                      </div>
+                    </div>
+                    <div class="rounded-2xl border border-violet-500/20 bg-violet-500/5 p-4">
+<h4 class="font-black">
+<i class="ph-fill ph-flask text-violet-300 mr-1"></i> Private staging environment</h4>
+<p class="text-xs text-slate-400 mt-1">Stores one test build on the existing workspace, shared with its members. The code is limited to 150 KB and is not public until you publish it.</p>
+<p id="studio-stage-meta" class="text-xs text-slate-500 mt-2">No staging build saved.</p>
+</div>
+                  </section>
+                </div>
+              </div>
+            </div>
+            </div>
+<!-- end studio-workbench-content -->
+          </section>
+
+          <section id="nexus-hub-panel-beta" class="hidden space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div>
+<h2 class="text-2xl font-black">Beta Tester Hub</h2>
+<p class="text-sm text-slate-400 mt-1">Access private beta builds you've been invited to, and manage your own tester programs.</p>
+</div>
+<div class="flex gap-2">
+<button data-click="refreshBetaHub" class="rounded-xl border border-slate-700 px-3 py-2 text-xs font-bold">Refresh</button><button data-click="openBetaTesterManager" class="rounded-xl bg-violet-400 px-3 py-2 text-xs font-black text-slate-950">Manage my testers</button>
+</div>
+</div>
+            <div id="nexus-beta-hub-list" class="space-y-3"><p class="text-sm text-slate-500">Loading beta invitations…</p></div>
+          </section>
+
+          <section id="nexus-hub-panel-notifications" class="hidden space-y-4">
+            <div>
+<h2 class="text-2xl font-black">Custom App Notifications</h2>
+<p class="text-sm text-slate-400 mt-1">Follow apps and choose which changes you care about. Preferences and seen-version markers stay in this browser, so this feature adds no Firestore polling or per-app writes.</p>
+</div>
+            <div class="rounded-2xl border border-cyan-500/20 bg-cyan-500/5 p-4"><p class="text-xs text-cyan-100"><i class="ph-fill ph-info mr-1"></i> Notifications are checked when you open this page while Nexus Store is running. They are not push notifications and will not arrive while the Store is closed.</p></div>
+            <div id="nexus-hub-notifications-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"><p class="text-sm text-slate-500">Loading app list…</p></div>
+          </section>
+
+          <section id="nexus-hub-panel-backups" class="hidden space-y-5">
+            <div>
+<h2 class="text-2xl font-black">App Backup &amp; Restore</h2>
+<p class="text-sm text-slate-400 mt-1">Store JSON save-data exported by an app, load it later, and download it for that app's import tool. The Store cannot directly rewrite another app's private browser storage.</p>
+</div>
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+              <form data-submit="saveAppDataBackup" id="nexus-app-backup-form" class="rounded-2xl border border-cyan-500/20 bg-cyan-500/5 p-4 space-y-3">
+<h3 class="font-black">Create a backup</h3>
+<label class="block text-xs font-bold text-slate-300">App</label><select id="nexus-backup-app" class="w-full rounded-xl border border-slate-700 bg-slate-950 text-white px-3 py-2.5 text-sm"><option value="">General / not linked to an app</option></select><label class="block text-xs font-bold text-slate-300">Backup name</label><input id="nexus-backup-name" required maxlength="80" class="w-full rounded-xl border border-slate-700 bg-slate-950 text-white px-3 py-2.5 text-sm" placeholder="My game save - level 12"><label class="block text-xs font-bold text-slate-300">JSON save data</label><textarea id="nexus-backup-json" required rows="8" maxlength="500000" spellcheck="false" class="w-full rounded-xl border border-slate-700 bg-slate-950 text-emerald-100 font-mono text-xs px-3 py-3" placeholder='Paste valid JSON exported from the app, e.g. {"level":12,"coins":140}'></textarea><input id="nexus-app-backup-file" type="file" accept=".json,application/json,text/json" class="block w-full text-xs text-slate-400"><p class="text-[11px] text-slate-500">Maximum 500 KB per backup. Use JSON export/import supported by the app. Backups are private to your account.</p>
+<button class="w-full rounded-xl bg-cyan-300 px-4 py-2.5 text-sm font-black text-slate-950">Save backup</button>
+</form>
+              <div class="space-y-4">
+<div class="rounded-2xl border border-slate-700 bg-slate-900/60 p-4">
+<h3 class="font-black">Store Library Backup</h3>
+<p class="text-xs text-slate-400 mt-1">Export favorites, installed app IDs, and recent-app IDs. Purchases, coins, and permissions cannot be restored from a file.</p>
+<div class="flex flex-wrap gap-2 mt-3">
+<button data-click="exportStoreLibraryBackup" class="rounded-xl bg-slate-700 px-4 py-2.5 text-xs font-black text-white"><i class="ph-bold ph-download-simple mr-1"></i> Export library JSON</button><label for="nexus-library-restore-file" class="rounded-xl border border-slate-700 px-4 py-2.5 text-xs font-bold cursor-pointer">Import library JSON</label><input id="nexus-library-restore-file" type="file" accept=".json,application/json,text/json" class="hidden">
+</div>
+</div>
+<div class="rounded-2xl border border-slate-700 p-4">
+<div class="flex items-center justify-between gap-3 mb-3">
+<h3 class="font-black">Saved app backups</h3>
+<button data-click="refreshAppBackups" class="text-xs font-bold text-cyan-300">Refresh</button>
+</div>
+<div id="nexus-app-backup-list" class="space-y-2"><p class="text-sm text-slate-500">Load your saved backups.</p></div>
+</div>
+</div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>

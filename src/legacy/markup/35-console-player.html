@@ -1,0 +1,24 @@
+<!-- Console Game Player Overlay -->
+  <div id="console-player" class="hidden fixed inset-0 z-[10010] bg-black">
+      <iframe id="console-player-frame" class="w-full h-full border-0" sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock"></iframe>
+      
+      <!-- Floating Nexus Menu Button (For keyboard users who lose focus to the iframe) -->
+      <button data-click="toggleConsoleMenu" class="absolute top-6 left-6 z-[10015] w-14 h-14 bg-black/50 hover:bg-black/90 rounded-full flex items-center justify-center text-white/50 hover:text-white backdrop-blur border border-white/10 transition-all group shadow-xl">
+          <i class="ph-fill ph-game-controller text-3xl group-hover:scale-110 transition-transform"></i>
+      </button>
+
+      <!-- Console Pause Menu -->
+      <div id="console-pause-menu" class="absolute inset-0 bg-black/80 backdrop-blur-md hidden flex-col items-center justify-center z-[10020] animate-zoom-in">
+          <h2 class="text-6xl font-black text-white mb-12 tracking-[0.2em] uppercase drop-shadow-[0_0_20px_rgba(255,255,255,0.3)]">Nexus Menu</h2>
+          <div class="flex flex-col gap-5 w-80">
+              <button data-click="toggleConsoleMenu" id="console-btn-resume" class="console-menu-btn border-4 border-indigo-500 bg-indigo-500/20 text-white font-black py-4 rounded-2xl text-xl transition-all shadow-[0_0_30px_rgba(99,102,241,0.5)]">Resume Game</button>
+              <button data-click="exitConsoleGame" id="console-btn-exit" class="console-menu-btn border-4 border-transparent bg-slate-800 text-slate-400 hover:text-white font-black py-4 rounded-2xl text-xl transition-all">Exit to Library</button>
+          </div>
+          <div class="absolute bottom-10 flex gap-6 text-slate-400 font-bold tracking-widest uppercase">
+             <span><i class="ph-fill ph-caret-up text-indigo-400"></i><i class="ph-fill ph-caret-down text-indigo-400"></i> Navigate</span>
+             <span><span class="text-emerald-400">A</span> / <span class="text-emerald-400 text-xl leading-none">↵</span> Select</span>
+          </div>
+      </div>
+  </div>
+
+  </div> <!-- END APP ROOT -->

@@ -1,0 +1,105 @@
+<!-- Nexus OS Desktop Shell: local-only shell controls; Store pages and account data remain in the existing app. -->
+  <div id="nexus-os-shell" class="hidden fixed inset-0 z-[10030] overflow-hidden" aria-hidden="true">
+    <div id="nexus-os-wallpaper"></div>
+    <header class="absolute inset-x-0 top-0 h-11 px-3 sm:px-5 flex items-center justify-between gap-3 border-b border-white/10 bg-slate-950/35 backdrop-blur-2xl z-20">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-cyan-300 via-sky-400 to-indigo-500 text-slate-950 grid place-items-center shadow-lg"><i class="ph-fill ph-orbit text-lg"></i></div>
+        <span class="font-black text-sm tracking-tight">Nexus <span class="text-cyan-200">OS</span></span>
+        <span class="hidden sm:inline text-[10px] text-slate-400 border-l border-white/15 pl-3">Desktop</span>
+      </div>
+      <div class="hidden md:flex items-center gap-2 text-[10px] font-bold text-slate-300">
+<i class="ph-fill ph-sparkle text-cyan-200"></i> Your workspace · local-first</div>
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button data-click="nexusOsOpenWindow" data-arg="overview" class="nexus-os-header-overview" title="Desktop overview"><i class="ph-fill ph-layout mr-1.5"></i><span class="hidden sm:inline">Overview</span></button>
+        <span id="nexus-os-online-pill" class="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2.5 py-1 text-[10px] font-bold text-emerald-200"><span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span><span>Online</span></span>
+        <span id="nexus-os-clock" class="hidden sm:block text-xs tabular-nums font-bold text-slate-100">--:--</span>
+        <button data-click="nexusOsCloseShell" class="rounded-lg p-1.5 text-slate-300 hover:text-white hover:bg-white/10" title="Exit desktop"><i class="ph-bold ph-sign-out text-lg"></i></button>
+      </div>
+    </header>
+
+    <div id="nexus-os-desktop-area" class="absolute inset-x-0 top-11 bottom-[84px] p-3 sm:p-5 lg:p-7 z-10 overflow-hidden">
+      <div id="nexus-os-desktop-shortcuts" class="absolute top-4 left-3 sm:left-5 flex flex-col gap-1.5">
+        <button data-click="nexusOsOpenWindow" data-arg="store" class="nexus-os-icon nexus-os-icon-only" title="App Store" aria-label="App Store"><span class="nexus-os-icon-glyph bg-gradient-to-br from-cyan-300 to-blue-500 text-slate-950"><i class="ph-fill ph-storefront"></i></span></button>
+        <button data-click="nexusOsOpenWindow" data-arg="wallet" class="nexus-os-icon nexus-os-icon-only" title="Nexus Wallet" aria-label="Nexus Wallet"><span class="nexus-os-icon-glyph bg-gradient-to-br from-amber-300 to-orange-500 text-amber-950"><i class="ph-fill ph-wallet"></i></span></button>
+        <button data-click="nexusOsOpenWindow" data-arg="offline" class="nexus-os-icon nexus-os-icon-only" title="Offline Center" aria-label="Offline Center"><span class="nexus-os-icon-glyph bg-gradient-to-br from-emerald-300 to-teal-600 text-emerald-950"><i class="ph-fill ph-hard-drives"></i></span></button>
+        <button data-click="nexusOsOpenWindow" data-arg="files" class="nexus-os-icon nexus-os-icon-only" title="My Files" aria-label="My Files"><span class="nexus-os-icon-glyph bg-gradient-to-br from-sky-200 to-blue-400 text-blue-950"><i class="ph-fill ph-folder-notch-open"></i></span></button>
+        <button data-click="nexusOsOpenWindow" data-arg="hub" class="nexus-os-icon nexus-os-icon-only" title="Creator Hub" aria-label="Creator Hub"><span class="nexus-os-icon-glyph bg-gradient-to-br from-violet-300 to-indigo-500 text-indigo-950"><i class="ph-fill ph-circles-three-plus"></i></span></button>
+        <button data-click="nexusOsOpenWindow" data-arg="connect" class="nexus-os-icon nexus-os-icon-only" title="Nexus Connect" aria-label="Nexus Connect"><span class="nexus-os-icon-glyph bg-gradient-to-br from-sky-300 to-indigo-500 text-slate-950"><i class="ph-fill ph-plugs-connected"></i></span></button>
+        <div id="nexus-os-installed-shortcuts" class="flex flex-col gap-1.5 mt-2"></div>
+      </div>
+
+      <div id="nexus-os-desktop-watermark" aria-hidden="true">
+        <div class="nexus-os-watermark-orbit">
+<span></span><i class="ph-fill ph-orbit"></i>
+</div>
+        <div class="nexus-os-watermark-wordmark">NEXUS<span>OS</span>
+</div>
+        <div class="nexus-os-watermark-tagline">A little space to do more.</div>
+      </div>
+
+      <div id="nexus-os-window-layer" class="absolute inset-x-0 top-0 bottom-0 pointer-events-none z-10"></div>
+    </div>
+
+    <div id="nexus-os-start-menu" class="hidden absolute bottom-[78px] left-3 sm:left-5 z-30 rounded-[24px] w-[min(360px,calc(100vw-24px))] p-4">
+      <div class="flex items-center gap-3 pb-4 border-b border-white/10">
+<div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-cyan-300 to-indigo-500 grid place-items-center text-slate-950"><i class="ph-fill ph-orbit text-2xl"></i></div>
+<div class="min-w-0">
+<div class="font-black text-sm">Nexus OS</div>
+<div id="nexus-os-start-user" class="text-[10px] text-slate-400 truncate">Local desktop</div>
+</div>
+<button data-click="nexusOsCloseShell" class="ml-auto rounded-lg p-2 text-slate-400 hover:bg-white/10 hover:text-white" title="Exit desktop"><i class="ph-bold ph-sign-out"></i></button>
+</div>
+      <input id="nexus-os-start-search" class="nexus-os-field w-full px-3 py-2.5 text-xs mt-4" placeholder="Search desktop apps…" autocomplete="off">
+      <div id="nexus-os-start-items" class="grid grid-cols-2 gap-2 mt-3">
+        <button data-os-start-item="store" data-click="nexusOsOpenWindow" data-arg="store" class="flex items-center gap-2 p-3 rounded-xl hover:bg-white/8 text-left text-xs font-bold"><span class="text-cyan-200 text-xl"><i class="ph-fill ph-storefront"></i></span> App Store</button>
+        <button data-os-start-item="wallet" data-click="nexusOsOpenWindow" data-arg="wallet" class="flex items-center gap-2 p-3 rounded-xl hover:bg-white/8 text-left text-xs font-bold"><span class="text-amber-200 text-xl"><i class="ph-fill ph-wallet"></i></span> Nexus Wallet</button>
+        <button data-os-start-item="offline" data-click="nexusOsOpenWindow" data-arg="offline" class="flex items-center gap-2 p-3 rounded-xl hover:bg-white/8 text-left text-xs font-bold"><span class="text-emerald-200 text-xl"><i class="ph-fill ph-hard-drives"></i></span> Offline Center</button>
+        <button data-os-start-item="files" data-click="nexusOsOpenWindow" data-arg="files" class="flex items-center gap-2 p-3 rounded-xl hover:bg-white/8 text-left text-xs font-bold"><span class="text-sky-200 text-xl"><i class="ph-fill ph-folder-notch-open"></i></span> My Files</button>
+        <button data-os-start-item="hub creator" data-click="nexusOsOpenWindow" data-arg="hub" class="flex items-center gap-2 p-3 rounded-xl hover:bg-white/8 text-left text-xs font-bold"><span class="text-violet-200 text-xl"><i class="ph-fill ph-circles-three-plus"></i></span> Creator Hub</button>
+        <button data-os-start-item="connect ecosystem nexus apps" data-click="nexusOsOpenWindow" data-arg="connect" class="flex items-center gap-2 p-3 rounded-xl hover:bg-white/8 text-left text-xs font-bold"><span class="text-sky-200 text-xl"><i class="ph-fill ph-plugs-connected"></i></span> Nexus Connect</button>
+        <button data-os-start-item="settings" data-click="nexusOsOpenWindow" data-arg="settings" class="flex items-center gap-2 p-3 rounded-xl hover:bg-white/8 text-left text-xs font-bold"><span class="text-pink-200 text-xl"><i class="ph-fill ph-sliders-horizontal"></i></span> Settings</button>
+        <button data-os-start-item="overview stats tips" data-click="nexusOsOpenWindow" data-arg="overview" class="flex items-center gap-2 p-3 rounded-xl hover:bg-white/8 text-left text-xs font-bold"><span class="text-cyan-200 text-xl"><i class="ph-fill ph-layout"></i></span> Overview &amp; tips</button>
+      </div>
+      <div id="nexus-os-start-installed-section" class="hidden mt-4">
+<div class="text-[9px] uppercase tracking-[.2em] font-black text-slate-500 mb-2">Installed apps</div>
+<div id="nexus-os-start-installed-items" class="grid grid-cols-2 gap-1.5"></div>
+</div>
+      <button data-click="nexusOsOpenStore" class="mt-3 w-full text-left text-xs font-bold text-slate-400 hover:text-white p-2 rounded-lg hover:bg-white/5"><i class="ph-fill ph-arrow-left mr-2"></i> Return to full Nexus Store</button>
+    </div>
+
+    <div id="nexus-os-context-menu" class="nexus-os-context-menu hidden" role="menu" aria-label="Desktop context menu"></div>
+    <div id="nexus-os-uninstall-confirm" class="nexus-os-uninstall-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="nexus-os-uninstall-title">
+      <section class="nexus-os-uninstall-card">
+        <div class="nexus-os-uninstall-symbol"><i class="ph-fill ph-trash"></i></div>
+        <h3 id="nexus-os-uninstall-title" class="text-lg font-black mt-4">Uninstall this app?</h3>
+        <p id="nexus-os-uninstall-detail" class="text-sm text-slate-300/80 leading-relaxed mt-2">This removes the app from this browser only.</p>
+        <div class="flex items-center justify-end gap-2 mt-6">
+          <button id="nexus-os-uninstall-cancel" data-click="nexusOsCancelUninstallApp" class="nexus-os-confirm-button">Cancel</button>
+          <button data-click="nexusOsConfirmUninstallApp" class="nexus-os-confirm-button danger"><i class="ph-bold ph-trash mr-1"></i>Uninstall</button>
+        </div>
+      </section>
+    </div>
+    <div id="nexus-os-game-edge-reveal" aria-hidden="true"></div>
+    <nav class="absolute bottom-3 sm:bottom-4 inset-x-0 z-30 flex justify-center px-2 pointer-events-none">
+      <div class="nexus-os-dock px-2 py-2 flex items-center gap-1 sm:gap-2 pointer-events-auto max-w-full overflow-x-auto">
+        <button data-click="nexusOsToggleStart" class="nexus-os-dock-btn bg-gradient-to-br from-cyan-300 to-indigo-500 text-slate-950" title="Start"><i class="ph-fill ph-squares-four"></i></button>
+        <span class="w-px h-8 bg-white/15 mx-1"></span>
+        <button data-click="nexusOsOpenWindow" data-arg="store" data-nexus-os-task="store" class="nexus-os-dock-btn" title="App Store"><i class="ph-fill ph-storefront text-cyan-200"></i></button>
+        <button data-click="nexusOsOpenWindow" data-arg="wallet" data-nexus-os-task="wallet" class="nexus-os-dock-btn" title="Nexus Wallet"><i class="ph-fill ph-wallet text-amber-200"></i></button>
+        <button data-click="nexusOsOpenWindow" data-arg="offline" data-nexus-os-task="offline" class="nexus-os-dock-btn" title="Offline Center"><i class="ph-fill ph-hard-drives text-emerald-200"></i></button>
+        <button data-click="nexusOsOpenWindow" data-arg="files" data-nexus-os-task="files" class="nexus-os-dock-btn" title="My Files"><i class="ph-fill ph-folder-notch-open text-sky-200"></i></button>
+        <button data-click="nexusOsOpenWindow" data-arg="hub" data-nexus-os-task="hub" class="nexus-os-dock-btn" title="Creator Hub"><i class="ph-fill ph-circles-three-plus text-violet-200"></i></button>
+        <button data-click="nexusOsOpenWindow" data-arg="connect" data-nexus-os-task="connect" class="nexus-os-dock-btn" title="Nexus Connect"><i class="ph-fill ph-plugs-connected text-sky-200"></i></button>
+        <button data-click="nexusOsOpenWindow" data-arg="settings" data-nexus-os-task="settings" class="nexus-os-dock-btn" title="Settings"><i class="ph-fill ph-sliders-horizontal"></i></button>
+        <span id="nexus-os-dynamic-dock-divider" class="hidden w-px h-8 bg-white/15 mx-1"></span>
+        <div id="nexus-os-dynamic-dock-apps" class="hidden flex items-center gap-1"></div>
+        <span class="w-px h-8 bg-white/15 mx-1"></span>
+        <button data-click="nexusOsExitGameMode" class="nexus-os-dock-btn nexus-os-game-exit-btn hidden" title="Exit fullscreen game view" aria-label="Exit fullscreen game view"><i class="ph-bold ph-corners-in"></i></button>
+        <button data-click="nexusOsCloseShell" class="nexus-os-dock-btn" title="Return to Store"><i class="ph-bold ph-arrow-left"></i></button>
+        <div class="hidden sm:block px-3 border-l border-white/10 ml-1 text-right min-w-[94px]">
+<div id="nexus-os-dock-clock" class="text-[11px] font-black tabular-nums">--:--</div>
+<div id="nexus-os-dock-date" class="text-[9px] text-slate-400">Nexus OS</div>
+</div>
+      </div>
+    </nav>
+  </div>

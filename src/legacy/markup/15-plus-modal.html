@@ -1,0 +1,31 @@
+<!-- Nexus+ (Play Pass) Modal -->
+  <div id="nexus-plus-modal" class="fixed inset-0 z-[200] hidden items-center justify-center bg-black/75 backdrop-blur-md px-4">
+    <div class="glass-panel rounded-3xl p-6 max-w-sm w-full shadow-2xl border border-cyber-border text-center animate-zoom-in">
+      <div class="w-14 h-14 mx-auto bg-cyan-500/10 border border-cyan-500/30 rounded-2xl flex items-center justify-center text-theme-accent mb-4">
+        <i class="ph-fill ph-ticket text-3xl"></i>
+      </div>
+      
+      <h2 class="text-2xl font-bold text-white mb-2">Play Pass</h2>
+      <p class="text-slate-400 text-sm mb-6">Unlock premium features and bypass coin prices.</p>
+      
+      <div class="space-y-3 text-left mb-6">
+         <div class="flex items-center gap-3">
+            <i class="ph-bold ph-check text-theme-accent text-lg"></i>
+            <span class="text-sm font-medium text-slate-200">All Apps Free</span>
+         </div>
+         <div class="flex items-center gap-3">
+            <i class="ph-bold ph-check text-theme-accent text-lg"></i>
+            <span class="text-sm font-medium text-slate-200">Exclusive Avatar Badge</span>
+         </div>
+         <div class="flex items-center gap-3">
+            <i class="ph-bold ph-check text-theme-accent text-lg"></i>
+            <span class="text-sm font-medium text-slate-200">Daily Coin Boost</span>
+         </div>
+      </div>
+      
+      <button data-click="subscribeNexusPlus" id="nexus-plus-submit-btn" class="w-full bg-theme-accent text-black font-bold py-2.5 rounded-full text-sm transition-all shadow-md mb-2">
+        Join for 25,000 Coins
+      </button>
+      <button data-click="closeModal" data-arg="nexus-plus-modal" class="text-theme-accent hover:underline font-bold text-sm py-2">Not Now</button>
+    </div>
+  </div>

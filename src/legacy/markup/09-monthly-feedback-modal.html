@@ -1,0 +1,15 @@
+<!-- Monthly Feedback Modal -->
+  <div id="monthly-feedback-modal" class="fixed inset-0 z-[200] hidden items-center justify-center bg-black/70 backdrop-blur-md px-4">
+    <div class="glass-panel rounded-3xl p-6 max-w-md w-full shadow-2xl border border-cyber-border animate-zoom-in text-center">
+        <div class="w-16 h-16 mx-auto bg-cyan-500/10 text-theme-accent rounded-2xl flex items-center justify-center mb-4 border border-cyan-500/20">
+          <i class="ph-fill ph-chat-circle-text text-3xl"></i>
+        </div>
+        <h2 class="text-xl font-bold text-white mb-2">NexusStore Feedback</h2>
+        <p class="text-slate-400 text-sm mb-6">What features or apps would you like to see added?</p>
+        <textarea id="monthly-feedback-text" class="w-full border border-slate-700/80 rounded-2xl px-4 py-3 mb-4 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 outline-none text-sm bg-slate-900/80 text-white resize-none" rows="3" placeholder="I'd love to see..."></textarea>
+        <div class="flex gap-3">
+            <button data-click="skipMonthlyFeedback" class="flex-1 py-2.5 px-4 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-full font-bold text-sm transition-colors">Skip</button>
+            <button data-click="submitMonthlyFeedback" class="flex-1 py-2.5 px-4 bg-theme-accent text-black font-bold text-sm rounded-full transition-all shadow-md">Submit Idea</button>
+        </div>
+    </div>
+  </div>

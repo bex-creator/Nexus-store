@@ -1,0 +1,246 @@
+<!-- UPLOAD VIEW -->
+    <div id="view-upload" class="view-section hidden animate-zoom-in">
+      <div class="max-w-3xl mx-auto rounded-3xl shadow-2xl border glass-panel border-cyber-border overflow-hidden">
+        
+        <div class="p-6 border-b border-cyber-border flex items-center justify-between bg-black/30">
+            <h1 id="upload-title" class="text-xl font-bold">Publish App</h1>
+            <button data-click="navigateFromAdmin" class="text-slate-400 hover:text-white p-1 rounded-full">
+              <i class="ph-bold ph-x text-lg"></i>
+            </button>
+        </div>
+
+        <div class="flex justify-center border-b border-cyber-border bg-black/20">
+          <button type="button" id="tab-publish-app" data-click="switchUploadTab" data-arg="app" class="px-6 py-3 font-bold text-sm text-cyan-400 border-b-2 border-cyan-400 flex items-center gap-2 bg-slate-900/40">
+            <i class="ph-fill ph-app-window"></i> App
+          </button>
+          <button type="button" id="tab-publish-ad" data-click="switchUploadTab" data-arg="ad" class="px-6 py-3 font-bold text-sm text-slate-400 hover:text-slate-200 border-b-2 border-transparent flex items-center gap-2">
+            <i class="ph-fill ph-megaphone"></i> Ad
+          </button>
+        </div>
+
+        <form id="upload-form" class="p-6 sm:p-8 space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold mb-1 text-slate-300">App Name</label>
+              <input required id="app-title" type="text" class="w-full border border-slate-700/80 rounded-xl px-4 py-2.5 focus:border-cyan-400 outline-none text-sm bg-slate-900/90 text-white" placeholder="Name">
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1 text-slate-300">Developer</label>
+              <input required id="app-developer" type="text" class="w-full border border-slate-700/80 rounded-xl px-4 py-2.5 focus:border-cyan-400 outline-none text-sm bg-slate-900/90 text-white" placeholder="Studio">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold mb-1 text-slate-300">Category</label>
+              <select id="app-category" class="w-full border border-slate-700/80 rounded-xl px-3 py-2.5 focus:border-cyan-400 outline-none text-sm bg-slate-900/90 text-white">
+                <option>Games</option>
+                <option>Productivity</option>
+                <option>Education</option>
+                <option>Social</option>
+                <option>Utilities</option>
+                <option>Arcade</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1 text-slate-300">Visibility</label>
+              <select id="app-visibility" class="w-full border border-slate-700/80 rounded-xl px-3 py-2.5 focus:border-cyan-400 outline-none text-sm bg-slate-900/90 text-white">
+                <option value="public">Public</option>
+                <option value="private">Private</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1 text-slate-300">Price (Coins)</label>
+              <input id="app-price" type="number" min="0" value="0" class="w-full border border-slate-700/80 rounded-xl px-4 py-2.5 focus:border-cyan-400 outline-none text-sm bg-slate-900/90 text-white">
+              <div class="flex items-center gap-1.5 mt-2">
+                 <input type="checkbox" id="app-dynamic-pricing" class="w-4 h-4 text-cyan-500 rounded border-slate-700 focus:ring-cyan-400">
+                 <label for="app-dynamic-pricing" class="text-[10px] font-bold text-slate-400">AI Pricing</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold mb-1 text-slate-300">Version</label>
+              <input required id="app-version" type="text" value="1.0.0" class="w-full border border-slate-700/80 rounded-xl px-4 py-2.5 focus:border-cyan-400 outline-none text-sm bg-slate-900/90 text-white">
+            </div>
+            <div>
+               <div class="flex items-center justify-between gap-3 mb-1">
+                 <label for="app-changelog" class="block text-xs font-bold text-slate-300">Release notes</label>
+                 <span class="text-[10px] uppercase tracking-wider text-slate-500">Shown to users</span>
+               </div>
+               <textarea id="app-changelog" rows="3" maxlength="1200" class="w-full border border-slate-700/80 rounded-xl px-4 py-3 focus:border-cyan-400 outline-none text-sm bg-slate-900/90 text-white resize-y" placeholder="What changed in this release?">Initial Release</textarea>
+               <div class="mt-2 flex flex-wrap items-center justify-between gap-2">
+                 <p class="text-[10px] text-slate-500">Summarize new features, improvements, and fixes. Review the draft before publishing.</p>
+                 <button type="button" id="btn-auto-changelog" data-click="generateAutoChangelog" class="inline-flex items-center gap-2 text-xs bg-cyan-500/10 border border-cyan-400/20 text-cyan-200 px-3 py-2 rounded-xl font-black hover:bg-cyan-500/20 transition-colors"><i class="ph-fill ph-sparkle"></i> Generate release notes</button>
+               </div>
+               <p id="app-changelog-status" class="text-[10px] text-slate-500 mt-1" role="status" aria-live="polite">AI drafts are suggestions. You can edit them before publishing.</p>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold mb-1 text-slate-300">Description</label>
+            <textarea required id="app-description" rows="3" class="w-full border border-slate-700/80 rounded-xl px-4 py-2.5 focus:border-cyan-400 outline-none text-sm bg-slate-900/90 text-white resize-none"></textarea>
+          </div>
+
+          <div class="rounded-2xl border border-sky-500/20 bg-sky-500/5 p-4 space-y-4">
+            <div class="flex items-start gap-3">
+<i class="ph-fill ph-shield-check text-sky-400 text-xl mt-0.5"></i><div>
+<h3 class="font-black text-sm">Transparency information</h3>
+<p class="text-xs text-slate-400 mt-1">These details appear in the app's public transparency report. Only list links users may safely visit.</p>
+</div>
+</div>
+            <div>
+              <label for="app-privacy-policy-url" class="block text-xs font-bold mb-1 text-slate-300">Privacy policy URL (optional)</label>
+              <input id="app-privacy-policy-url" type="url" maxlength="2048" placeholder="https://example.com/privacy" class="w-full border border-slate-700/80 rounded-xl px-4 py-2.5 focus:border-cyan-400 outline-none text-sm bg-slate-900/90 text-white">
+            </div>
+            <div>
+              <label for="app-external-links" class="block text-xs font-bold mb-1 text-slate-300">Other external links (optional)</label>
+              <textarea id="app-external-links" rows="2" maxlength="4000" placeholder="https://support.example.com
+https://docs.example.com" class="w-full border border-slate-700/80 rounded-xl px-4 py-2.5 focus:border-cyan-400 outline-none text-sm bg-slate-900/90 text-white resize-y"></textarea>
+              <p class="text-[11px] text-slate-500 mt-1">Separate links with commas or new lines. Only http:// and https:// links are accepted. This is a developer declaration, not an independent audit.</p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-cyan-500/20 bg-cyan-500/5 p-4 space-y-4">
+            <div class="flex items-start gap-3">
+              <i class="ph-fill ph-rocket-launch text-theme-accent text-2xl mt-0.5"></i>
+              <div>
+                <h3 class="font-black text-sm">Release plan</h3>
+                <p class="text-xs text-slate-400 mt-1">Choose when the app launches, who can discover its listing, and when a scheduled release is expected.</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="app-release-mode" class="block text-xs font-bold mb-1 text-slate-300">Release type</label>
+                <select id="app-release-mode" class="w-full border border-slate-700/80 rounded-xl px-3 py-2.5 focus:border-cyan-400 outline-none text-sm bg-slate-900/90 text-white">
+                  <option value="public">Public release</option>
+                  <option value="comingSoon">Coming Soon showcase</option>
+                  <option value="beta">Private beta web build</option>
+                </select>
+              </div>
+              <div>
+                <label for="app-release-date" class="block text-xs font-bold mb-1 text-slate-300">Expected release date (optional)</label>
+                <input type="date" id="app-release-date" class="w-full border border-slate-700/80 rounded-xl px-3 py-2.5 focus:border-cyan-400 outline-none text-sm bg-slate-900/90 text-white">
+              </div>
+            </div>
+            <div id="beta-testers-container" class="hidden">
+              <label for="app-beta-testers" class="block text-xs font-bold mb-1 text-slate-300">Beta tester email addresses (required)</label>
+              <textarea id="app-beta-testers" rows="2" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="email" class="w-full border border-slate-700/80 rounded-xl px-4 py-2.5 focus:border-cyan-400 outline-none text-sm bg-slate-900/90 text-white" placeholder="tester@example.com, friend@example.com"></textarea>
+              <p class="text-[11px] text-slate-500 mt-1">Enter one or more email addresses separated by commas or new lines. Testers must sign in to Nexus Store using that email and verify it. Invitation emails are stored separately from the beta build and are not shown to other testers.</p>
+            </div>
+            <div id="nexus-publish-rollback-card" class="hidden mt-4 rounded-2xl border border-amber-400/20 bg-amber-400/5 p-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="min-w-0">
+<div class="flex items-center gap-2">
+<i class="ph-fill ph-clock-counter-clockwise text-lg text-amber-300"></i><h4 class="text-sm font-black text-white">Restore a previous release</h4>
+</div>
+<p class="text-xs leading-relaxed text-slate-400 mt-1">Restore a saved public build as a new release. Your current listing details and version history stay intact.</p>
+</div>
+                <button type="button" id="btn-open-release-rollback" data-click="openAppReleaseRollbackFromEditor" class="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl border border-amber-300/25 bg-amber-300/10 px-4 py-2.5 text-xs font-black text-amber-100 hover:bg-amber-300/20 transition-colors"><i class="ph-bold ph-arrow-counter-clockwise"></i> Roll back version</button>
+              </div>
+            </div>
+          </div>
+
+          <hr class="border-cyber-border">
+
+          <div class="flex flex-col md:flex-row gap-6">
+            <div>
+              <label class="block text-xs font-bold mb-1 text-slate-300">App Icon</label>
+              <div class="relative w-24 h-24 border-2 border-dashed border-slate-700 rounded-2xl flex items-center justify-center bg-slate-900/60 hover:border-cyan-400 overflow-hidden cursor-pointer transition-colors">
+                <input type="file" accept="image/*" id="app-icon-input" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
+                <img id="icon-preview" class="w-full h-full object-cover hidden">
+                <div id="icon-placeholder" class="text-slate-400 text-center"><i class="ph ph-image text-xl"></i></div>
+              </div>
+              <button type="button" data-click="generateAiIcon" class="mt-2 w-24 text-[10px] font-bold text-theme-accent bg-cyan-500/10 py-1 rounded-lg hover:bg-cyan-500/20 transition-colors">AI Generate</button>
+            </div>
+
+            <div class="flex-1">
+              <label class="block text-xs font-bold mb-1 text-slate-300">Screenshots</label>
+              <div class="relative border-2 border-dashed border-slate-700 rounded-2xl p-4 flex flex-col items-center justify-center h-24 bg-slate-900/60 hover:border-cyan-400 cursor-pointer transition-colors">
+                <input type="file" accept="image/*" multiple id="app-screenshots-input" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
+                <div id="screenshots-preview" class="flex gap-2 w-full overflow-x-auto z-20 pointer-events-none hidden"></div>
+                <div id="screenshots-placeholder" class="text-center text-slate-400 text-xs font-medium">Click to upload (max 3)</div>
+              </div>
+            </div>
+          </div>
+
+          <hr class="border-cyber-border">
+
+          <div>
+            <div class="flex gap-2 mb-4">
+              <button type="button" id="btn-payload-code" class="px-4 py-1.5 rounded-full text-xs font-bold bg-cyan-500/20 text-theme-accent border border-cyan-500/30">Code</button>
+              <button type="button" id="btn-payload-url" class="px-4 py-1.5 rounded-full text-xs font-bold text-slate-400 hover:bg-slate-800">URL</button>
+            </div>
+
+            <div id="payload-code-container" class="border border-slate-700/80 rounded-2xl overflow-hidden block">
+              <div class="flex items-center justify-between p-2.5 bg-slate-900 border-b border-slate-700/80">
+                <span class="text-xs font-bold text-slate-400 px-2">Editor</span>
+                <select onchange="window.loadIdeTemplate(this.value); this.value=''" class="bg-slate-950 border border-slate-700 text-slate-300 text-[10px] rounded px-2 py-1 outline-none">
+                   <option value="" disabled selected>Templates</option>
+                   <option value="blank">Blank</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-2 p-2.5 bg-slate-900/60 border-b border-slate-700/80">
+                 <input type="text" id="ai-forge-input" placeholder="AI Prompt..." class="flex-1 bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white outline-none focus:border-cyan-400">
+                 <button type="button" id="ai-forge-btn" data-click="generateAiApp" class="bg-gradient-to-r from-cyan-500 to-blue-600 text-black px-3.5 py-1.5 rounded-lg text-xs font-bold">Gen</button>
+              </div>
+              <div class="flex flex-col sm:flex-row h-64">
+                <div class="w-full sm:w-1/2 border-b sm:border-b-0 sm:border-r border-slate-700/80 relative">
+                  <textarea id="app-code" class="absolute inset-0 w-full h-full bg-slate-950 text-theme-accent font-mono text-xs p-3 outline-none resize-none" spellcheck="false"></textarea>
+                  <button type="button" data-click="promptAiEdit" class="absolute bottom-2 right-2 bg-slate-800 text-slate-200 px-2.5 py-1 rounded text-[10px] opacity-80 hover:opacity-100 z-20">AI Edit</button>
+                </div>
+                <div class="w-full sm:w-1/2 relative bg-white">
+                  <div class="absolute inset-0 flex items-center justify-center text-slate-400 text-xs font-bold" id="ide-preview-placeholder">Preview</div>
+                  <iframe id="ide-preview-frame" class="absolute inset-0 w-full h-full border-0 z-10 bg-white" sandbox="allow-scripts allow-same-origin"></iframe>
+                </div>
+              </div>
+            </div>
+
+            <div id="payload-url-container" class="hidden">
+              <input type="url" id="app-url" class="w-full border border-slate-700/80 rounded-xl px-4 py-2.5 focus:border-cyan-400 outline-none text-sm bg-slate-900/90 text-white" placeholder="https://">
+            </div>
+
+            <div class="mt-4 flex items-center gap-2">
+              <input type="checkbox" id="app-allow-download" checked class="w-4 h-4 text-cyan-500 rounded border-slate-700 focus:ring-cyan-400">
+              <label for="app-allow-download" class="text-xs font-medium text-slate-300">Allow Source Download</label>
+            </div>
+          </div>
+
+          <div class="flex justify-end gap-3 pt-6">
+            <button type="button" data-click="navigateFromAdmin" class="px-6 py-2 rounded-full font-bold text-sm text-slate-400 hover:bg-slate-800">Cancel</button>
+            <button type="submit" id="btn-submit" class="bg-theme-accent text-black font-bold px-8 py-2 rounded-full text-sm shadow-md">Publish</button>
+          </div>
+        </form>
+
+        <!-- AD FORM (Hidden by default) -->
+        <form id="upload-ad-form" data-submit="submitPublishAd" class="p-6 sm:p-8 space-y-6 hidden">
+          <div>
+            <label class="block text-xs font-bold mb-1 text-slate-300">Target App</label>
+            <select id="publish-ad-target-app" required class="w-full border border-slate-700/80 rounded-xl px-3 py-2.5 focus:border-cyan-400 outline-none text-sm bg-slate-900/90 text-white">
+                 <option value="">Select app...</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1 text-slate-300">Tagline</label>
+            <input type="text" id="publish-ad-text" required maxlength="80" placeholder="A short line that makes people want to try your app" class="w-full border border-slate-700/80 rounded-xl px-4 py-2.5 focus:border-cyan-400 outline-none text-sm bg-slate-900/90 text-white">
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1 text-slate-300">Banner Image (Optional)</label>
+            <div class="relative h-36 border-2 border-dashed border-slate-700 rounded-2xl flex flex-col items-center justify-center bg-slate-900/60 hover:border-cyan-400 transition-colors overflow-hidden group cursor-pointer">
+              <input type="file" accept="image/*" id="publish-ad-image-input" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
+              <img id="publish-ad-image-preview" alt="Ad banner preview" class="absolute inset-0 w-full h-full object-cover hidden">
+              <div id="publish-ad-image-placeholder" class="text-center text-slate-400 group-hover:text-cyan-400 pointer-events-none">
+                <i class="ph ph-image text-2xl mx-auto block"></i>
+                <span class="text-xs">Choose a banner image</span>
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-2">Images are compressed before upload. Keep the banner simple and readable.</p>
+          </div>
+          <div class="flex justify-end gap-3 pt-4 border-t border-cyber-border">
+            <button type="button" data-click="navigateFromAdmin" class="px-6 py-2 rounded-full font-bold text-sm text-slate-400 hover:bg-slate-800">Cancel</button>
+            <button type="submit" id="publish-ad-submit-btn" class="bg-amber-400 hover:bg-amber-300 text-black px-8 py-2 rounded-full text-sm shadow-md">Pay 10k &amp; Publish</button>
+          </div>
+        </form>
+      </div>
+    </div>

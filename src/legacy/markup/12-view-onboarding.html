@@ -1,0 +1,17 @@
+<!-- Username Onboarding Overlay -->
+  <div id="view-onboarding" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/85 backdrop-blur-md px-4">
+    <div class="glass-panel rounded-3xl p-8 max-w-sm w-full shadow-2xl border border-cyber-border text-center">
+      <div class="w-16 h-16 mx-auto bg-cyan-500/10 border border-cyan-500/30 rounded-2xl flex items-center justify-center mb-4 text-theme-accent">
+        <i class="ph-fill ph-user-circle text-3xl"></i>
+      </div>
+      <h2 class="text-2xl font-bold mb-2 text-white">Profile Setup</h2>
+      <p class="text-slate-400 mb-6 text-sm">Choose a public username.</p>
+      
+      <form data-submit="submitUsername">
+        <input type="text" id="onboarding-username" required minlength="3" maxlength="50" placeholder="Username" class="w-full border border-slate-700/80 rounded-xl px-4 py-3 mb-4 focus:border-cyan-400 outline-none text-center bg-slate-900/90 text-white">
+        <button type="submit" id="onboarding-submit-btn" class="w-full bg-theme-accent text-black font-bold py-3 rounded-full transition-all shadow-md">
+          Continue
+        </button>
+      </form>
+    </div>
+  </div>
