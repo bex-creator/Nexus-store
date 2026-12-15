@@ -1,0 +1,658 @@
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&family=Fira+Code:wght@400;600&family=Press+Start+2P&display=swap');
+
+    :root {
+      --accent-color: #ff5fa8;
+      --bg-color: #1a1033;
+      --card-bg: rgba(37, 26, 71, 0.85);
+      --card-border: rgba(255, 255, 255, 0.07);
+      --text-main: #f8fafc;
+      --glow-color: rgba(255, 95, 168, 0.25);
+    }
+
+    /* THEME PRESET STYLES */
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      background-image: 
+        radial-gradient(at 0% 0%, var(--glow-color) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, var(--glow-color) 0px, transparent 50%);
+      background-attachment: fixed;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* 🕹️ RETRO ARCADE PIXELATED THEME OVERRIDES */
+    body.theme-retro,
+    body.theme-retro *:not(i),
+    body.theme-retro h1, 
+    body.theme-retro h2, 
+    body.theme-retro h3, 
+    body.theme-retro button, 
+    body.theme-retro input,
+    body.theme-retro select,
+    body.theme-retro textarea,
+    body.theme-retro .nav-tab-btn,
+    body.theme-retro p,
+    body.theme-retro span:not(i) {
+      font-family: 'Press Start 2P', monospace !important;
+      line-height: 1.6 !important;
+    }
+
+    body.theme-retro {
+      --bg-color: #0d001a;
+      --card-bg: #1c0330;
+      --card-border: #ff007f;
+      --accent-color: #ff007f;
+      --glow-color: rgba(255, 0, 127, 0.4);
+      --text-main: #ffe6f2;
+      background-image: 
+        linear-gradient(rgba(255, 0, 127, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 0, 127, 0.08) 1px, transparent 1px) !important;
+      background-size: 24px 24px !important;
+    }
+
+    body.theme-retro .glass-card,
+    body.theme-retro .glass-panel,
+    body.theme-retro header,
+    body.theme-retro button {
+      border-radius: 6px !important;
+      border: 2px solid #ff007f !important;
+      box-shadow: 4px 4px 0px #ff5fa8, -2px -2px 0px #ffe600 !important;
+      background: #1c0330 !important;
+    }
+
+    body.theme-retro button:hover {
+      box-shadow: 6px 6px 0px #ff5fa8, -3px -3px 0px #ffe600 !important;
+      transform: translate(-2px, -2px) !important;
+    }
+
+    /* SYNTHWAVE / SUNSET VAPORWAVE 🌅 */
+    body.theme-sunset {
+      --bg-color: #18081f;
+      --card-bg: rgba(42, 14, 52, 0.85);
+      --card-border: rgba(249, 115, 22, 0.35);
+      --accent-color: #f97316;
+      --glow-color: rgba(249, 115, 22, 0.35);
+      --text-main: #fff7ed;
+      background-image: 
+        radial-gradient(at 50% 0%, rgba(249, 115, 22, 0.2) 0px, transparent 60%),
+        radial-gradient(at 50% 100%, rgba(236, 72, 153, 0.2) 0px, transparent 60%);
+    }
+
+    /* MATRIX / HACKER TERMINAL 📟 */
+    body.theme-matrix {
+      --bg-color: #020d06;
+      --card-bg: rgba(4, 28, 14, 0.9);
+      --card-border: rgba(0, 255, 102, 0.3);
+      --accent-color: #00ff66;
+      --glow-color: rgba(0, 255, 102, 0.25);
+      --text-main: #d1fae5;
+      font-family: 'Fira Code', monospace !important;
+      background-image: 
+        linear-gradient(0deg, rgba(0, 255, 102, 0.04) 50%, transparent 50%);
+      background-size: 100% 4px;
+    }
+
+    /* GOOGLE PLAY MATERIAL 🟢 */
+    body.theme-google {
+      --bg-color: #202124;
+      --card-bg: #303134;
+      --card-border: #3c4043;
+      --accent-color: #01875f;
+      --glow-color: rgba(1, 135, 95, 0.25);
+      --text-main: #ffffff;
+      background-image: none;
+    }
+
+    /* DEEP SPACE 🌌 */
+    body.theme-space {
+      --bg-color: #030712;
+      --card-bg: rgba(15, 23, 42, 0.9);
+      --card-border: rgba(99, 102, 241, 0.3);
+      --accent-color: #6366f1;
+      --glow-color: rgba(99, 102, 241, 0.35);
+      --text-main: #f1f5f9;
+    }
+
+    /* PURE OLED DARK 🖤 */
+    body.theme-oled {
+      --bg-color: #000000;
+      --card-bg: #09090b;
+      --card-border: #27272a;
+      --accent-color: #38bdf8;
+      --glow-color: rgba(56, 189, 248, 0.15);
+      --text-main: #ffffff;
+      background-image: none;
+    }
+
+    /* CLEAN LIGHT ☀️ */
+    body.theme-light {
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --card-border: #e2e8f0;
+      --accent-color: #0284c7;
+      --glow-color: rgba(2, 132, 199, 0.15);
+      --text-main: #0f172a;
+      background-image: none;
+    }
+
+    /* NEW ATMOSPHERIC THEME BACKDROPS — only visuals; app layout and behavior stay unchanged */
+    body.theme-aurora {
+      background-image: radial-gradient(ellipse at 12% 10%, rgba(45, 212, 191, .20), transparent 42%),
+                        radial-gradient(ellipse at 88% 18%, rgba(168, 85, 247, .20), transparent 40%),
+                        radial-gradient(ellipse at 55% 100%, rgba(14, 165, 233, .13), transparent 48%),
+                        linear-gradient(135deg, #051421, #0b1025 58%, #10142d);
+      background-attachment: fixed;
+    }
+    body.theme-ocean {
+      background-image: radial-gradient(ellipse at 5% 5%, rgba(14, 165, 233, .23), transparent 42%),
+                        radial-gradient(ellipse at 100% 80%, rgba(6, 182, 212, .18), transparent 45%),
+                        linear-gradient(145deg, #03101d, #06233a 55%, #07152a);
+      background-attachment: fixed;
+    }
+    body.theme-dracula {
+      background-image: radial-gradient(ellipse at 0% 0%, rgba(189, 147, 249, .18), transparent 42%),
+                        radial-gradient(ellipse at 100% 100%, rgba(255, 121, 198, .15), transparent 45%),
+                        linear-gradient(135deg, #15121f, #211a31 60%, #14111d);
+      background-attachment: fixed;
+    }
+    body.theme-sakura {
+      background-image: radial-gradient(ellipse at 12% 0%, rgba(244, 114, 182, .20), transparent 42%),
+                        radial-gradient(ellipse at 90% 90%, rgba(251, 113, 133, .15), transparent 46%),
+                        linear-gradient(135deg, #180f1c, #291426 56%, #17111f);
+      background-attachment: fixed;
+    }
+    body.theme-forest {
+      background-image: radial-gradient(ellipse at 8% 5%, rgba(74, 222, 128, .16), transparent 42%),
+                        radial-gradient(ellipse at 95% 90%, rgba(20, 184, 166, .14), transparent 45%),
+                        linear-gradient(135deg, #06130f, #0a2119 58%, #091723);
+      background-attachment: fixed;
+    }
+    body.theme-ember {
+      background-image: radial-gradient(ellipse at 12% 0%, rgba(251, 146, 60, .19), transparent 42%),
+                        radial-gradient(ellipse at 100% 80%, rgba(239, 68, 68, .12), transparent 44%),
+                        linear-gradient(135deg, #160e0c, #271713 58%, #16121a);
+      background-attachment: fixed;
+    }
+    body.theme-midnight {
+      background-image: radial-gradient(ellipse at 4% 0%, rgba(99, 102, 241, .19), transparent 43%),
+                        radial-gradient(ellipse at 95% 100%, rgba(59, 130, 246, .15), transparent 48%),
+                        linear-gradient(135deg, #060d1d, #0b1732 58%, #121329);
+      background-attachment: fixed;
+    }
+    body.theme-arctic {
+      background-image: radial-gradient(ellipse at 8% 0%, rgba(103, 232, 249, .16), transparent 42%),
+                        radial-gradient(ellipse at 100% 85%, rgba(125, 211, 252, .15), transparent 45%),
+                        linear-gradient(135deg, #07141c, #0d2633 60%, #0a1727);
+      background-attachment: fixed;
+    }
+    body.theme-aurora .glass-panel, body.theme-aurora .glass-card { border-color: rgba(45, 212, 191, .22); }
+    body.theme-ocean .glass-panel, body.theme-ocean .glass-card { border-color: rgba(56, 189, 248, .22); }
+    body.theme-dracula .glass-panel, body.theme-dracula .glass-card { border-color: rgba(189, 147, 249, .24); }
+    body.theme-sakura .glass-panel, body.theme-sakura .glass-card { border-color: rgba(244, 114, 182, .23); }
+    body.theme-forest .glass-panel, body.theme-forest .glass-card { border-color: rgba(74, 222, 128, .20); }
+    body.theme-ember .glass-panel, body.theme-ember .glass-card { border-color: rgba(251, 146, 60, .22); }
+    body.theme-midnight .glass-panel, body.theme-midnight .glass-card { border-color: rgba(129, 140, 248, .23); }
+    body.theme-arctic .glass-panel, body.theme-arctic .glass-card { border-color: rgba(125, 211, 252, .22); }
+
+    .glass-panel {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .glass-card:hover {
+      border-color: var(--accent-color);
+      box-shadow: 0 12px 32px -8px var(--glow-color);
+      transform: translateY(-2px);
+    }
+
+    .text-theme-accent {
+      color: var(--accent-color) !important;
+    }
+
+    .bg-theme-accent {
+      background-color: var(--accent-color) !important;
+    }
+
+    .border-theme-accent {
+      border-color: var(--accent-color) !important;
+    }
+
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: var(--accent-color); border-radius: 99px; opacity: 0.3; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    
+    @keyframes zoomIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .animate-zoom-in { animation: zoomIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* Dynamic Hero & Sponsored Sizing Match */
+    #picks-container, #sponsored-container {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #picks-container > *, #sponsored-container > * {
+      min-height: 320px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      position: relative !important;
+      overflow: hidden !important;
+      border-radius: 1.5rem !important;
+      isolation: isolate;
+      padding: 1.25rem !important;
+    }
+
+    /* Strip out inner container box backgrounds/borders for Sponsored items */
+    #picks-container > div > div, 
+    #sponsored-container > div > div,
+    #picks-container .bg-white,
+    #sponsored-container .bg-white,
+    #picks-container .bg-slate-800,
+    #sponsored-container .bg-slate-800 {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    /* Push buttons/footers to the bottom to equalize card heights */
+    #picks-container > * > *:last-child, #sponsored-container > * > *:last-child {
+      margin-top: auto;
+    }
+
+    /* Expand to fill grid if single recommended app */
+    #picks-container > *:only-child {
+      grid-column: 1 / -1;
+    }
+
+    /* Icon & Grid Image Adjustments */
+    #grid-container img, 
+    #recent-container img,
+    #app-viewer-icon img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        object-position: center !important;
+        border-radius: inherit !important;
+    }
+
+    /* Upload previews fill dashed container */
+    #icon-preview, #ad-image-preview {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        z-index: 1 !important;
+        border-radius: inherit;
+    }
+  
+
+    /* Nexus OS follow-up fix: stable card layout, complete desktop icon grid, and immersive games. */
+    #nexus-os-shell > header { display:none !important; }
+    #nexus-os-desktop-area { top:0 !important; }
+    #nexus-os-window-layer { top:0 !important; }
+
+    #nexus-os-desktop-shortcuts {
+      position:absolute !important; left:12px !important; top:12px !important;
+      display:grid !important; grid-template-columns:repeat(2,58px) !important;
+      grid-auto-rows:58px !important; align-content:start !important;
+      gap:10px 9px !important; padding:6px !important;
+      max-height:calc(100dvh - 112px) !important; overflow-y:auto !important;
+      overflow-x:hidden !important; z-index:15 !important;
+      scrollbar-width:thin;
+    }
+    #nexus-os-installed-shortcuts,
+    #nexus-os-installed-shortcuts > .nexus-os-installed-apps-icons,
+    #nexus-os-installed-shortcuts .nexus-os-installed-apps-icons {
+      display:contents !important; margin:0 !important; padding:0 !important;
+      max-height:none !important; overflow:visible !important;
+    }
+    #nexus-os-installed-shortcuts .relative.group {
+      position:relative !important; display:block !important;
+      width:58px !important; height:58px !important; min-width:58px !important;
+    }
+    #nexus-os-desktop-shortcuts > .nexus-os-icon,
+    #nexus-os-installed-shortcuts .nexus-os-icon {
+      width:58px !important; height:58px !important; min-height:58px !important;
+      padding:6px !important; margin:0 !important; display:grid !important;
+      place-items:center !important; align-content:center !important;
+      gap:0 !important; border-radius:16px !important;
+    }
+    #nexus-os-desktop-shortcuts .nexus-os-icon-glyph,
+    #nexus-os-installed-shortcuts .nexus-os-icon-glyph {
+      display:grid !important; place-items:center !important;
+      width:44px !important; height:44px !important; min-width:44px !important;
+      min-height:44px !important; max-width:44px !important; max-height:44px !important;
+      flex:none !important; border-radius:14px !important; overflow:hidden !important;
+    }
+    #nexus-os-installed-shortcuts .nexus-os-icon-glyph img,
+    #nexus-os-desktop-shortcuts .nexus-os-icon-glyph img {
+      display:block !important; width:100% !important; height:100% !important;
+      max-width:100% !important; max-height:100% !important; object-fit:cover !important;
+    }
+
+    /* Desktop Store cards: fixed visual hierarchy that cannot flip from inherited flex styles. */
+    #nexus-os-store-list.nexus-os-store-grid {
+      display:grid !important;
+      grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)) !important;
+      align-items:stretch !important; align-content:start !important; gap:12px !important;
+      width:100% !important; min-width:0 !important;
+    }
+    #nexus-os-store-list .nexus-os-store-card {
+      box-sizing:border-box !important; width:100% !important; min-width:0 !important;
+      min-height:248px !important; height:100% !important;
+      display:grid !important;
+      grid-template-columns:minmax(0,1fr) !important;
+      grid-template-rows:auto minmax(36px,1fr) auto auto !important;
+      grid-template-areas:"apphead" "appdesc" "appstatus" "appactions" !important;
+      align-items:start !important; align-content:stretch !important;
+      gap:0 !important; padding:14px !important; margin:0 !important;
+      overflow:hidden !important; order:initial !important;
+    }
+    #nexus-os-store-list .nexus-os-store-card-head {
+      grid-area:apphead !important; box-sizing:border-box !important;
+      display:grid !important; grid-template-columns:60px minmax(0,1fr) !important;
+      align-items:start !important; justify-items:stretch !important; gap:12px !important;
+      width:100% !important; min-width:0 !important; min-height:60px !important;
+      order:initial !important; position:relative !important;
+    }
+    #nexus-os-store-list .nexus-os-store-icon {
+      box-sizing:border-box !important; position:relative !important;
+      display:grid !important; place-items:center !important;
+      width:60px !important; height:60px !important; min-width:60px !important;
+      min-height:60px !important; max-width:60px !important; max-height:60px !important;
+      padding:0 !important; margin:0 !important; flex:none !important; overflow:hidden !important;
+      border-radius:15px !important;
+    }
+    #nexus-os-store-list .nexus-os-store-icon img {
+      position:static !important; display:block !important;
+      width:100% !important; height:100% !important; min-width:0 !important;
+      min-height:0 !important; max-width:100% !important; max-height:100% !important;
+      object-fit:cover !important; margin:0 !important; border-radius:inherit !important;
+    }
+    #nexus-os-store-list .nexus-os-store-card-copy {
+      display:block !important; grid-area:auto !important; min-width:0 !important;
+      width:100% !important; max-width:100% !important; overflow:hidden !important; order:initial !important;
+    }
+    #nexus-os-store-list .nexus-os-store-card-copy h4,
+    #nexus-os-store-list .nexus-os-store-card-copy p { max-width:100% !important; overflow:hidden !important; }
+    #nexus-os-store-list .nexus-os-store-card-meta {
+      display:flex !important; flex-direction:row !important; align-items:center !important;
+      justify-content:flex-start !important; flex-wrap:wrap !important;
+      gap:5px !important; margin-top:8px !important; min-width:0 !important;
+    }
+    #nexus-os-store-list .nexus-os-store-card-description {
+      grid-area:appdesc !important; display:-webkit-box !important;
+      -webkit-box-orient:vertical !important; -webkit-line-clamp:3 !important;
+      overflow:hidden !important; min-width:0 !important; width:100% !important;
+      min-height:36px !important; max-height:4.8em !important;
+      margin:12px 0 0 !important; padding:0 !important; order:initial !important;
+      align-self:start !important;
+    }
+    #nexus-os-store-list .nexus-os-store-card-status {
+      grid-area:appstatus !important; display:flex !important;
+      align-items:center !important; justify-content:flex-start !important;
+      flex-direction:row !important; flex-wrap:wrap !important; gap:6px !important;
+      min-width:0 !important; width:100% !important; margin:12px 0 0 !important;
+      padding:0 !important; order:initial !important;
+    }
+    #nexus-os-store-list .nexus-os-store-card-actions {
+      grid-area:appactions !important; display:grid !important;
+      grid-template-columns:minmax(72px,auto) minmax(0,1fr) !important;
+      align-items:center !important; justify-content:stretch !important;
+      gap:8px !important; min-width:0 !important; width:100% !important;
+      margin:0 !important; padding:15px 0 0 !important; order:initial !important;
+      align-self:end !important;
+    }
+    #nexus-os-store-list .nexus-os-store-card-actions > * {
+      box-sizing:border-box !important; min-width:0 !important; max-width:100% !important;
+      white-space:normal !important; overflow-wrap:anywhere !important;
+    }
+    #nexus-os-store-list .nexus-os-store-card-actions .nexus-os-store-action {
+      min-height:38px !important; height:auto !important; padding:8px 10px !important;
+      display:inline-flex !important; align-items:center !important; justify-content:center !important;
+      line-height:1.25 !important; text-align:center !important;
+    }
+
+    /* The desktop is the workspace: remove its redundant title/status strip. */
+    #nexus-os-shell > header { height:0 !important; min-height:0 !important; border:0 !important; padding:0 !important; }
+    #nexus-os-shell.nexus-os-game-mode > header { display:none !important; }
+    #nexus-os-shell.nexus-os-game-mode #nexus-os-desktop-area { top:0 !important; bottom:0 !important; padding:0 !important; }
+    #nexus-os-shell.nexus-os-game-mode #nexus-os-window-layer { position:fixed !important; inset:0 !important; z-index:10050 !important; }
+    #nexus-os-shell .nexus-os-window[data-nexus-os-game="true"] {
+      position:fixed !important; inset:0 !important; left:0 !important; top:0 !important;
+      width:100vw !important; max-width:none !important; height:100vh !important; height:100dvh !important;
+      max-height:none !important; min-width:0 !important; min-height:0 !important;
+      padding:0 !important; margin:0 !important; border:0 !important; border-radius:0 !important;
+      box-shadow:none !important; overflow:hidden !important; transform:none !important; z-index:10060 !important;
+    }
+    #nexus-os-shell .nexus-os-window[data-nexus-os-game="true"] > .nexus-os-window-titlebar { display:none !important; }
+    #nexus-os-shell .nexus-os-window[data-nexus-os-game="true"] > .nexus-os-window-body {
+      display:flex !important; flex-direction:column !important; flex:1 1 auto !important;
+      width:100% !important; height:100% !important; min-height:0 !important;
+      padding:0 !important; margin:0 !important; overflow:hidden !important; border:0 !important;
+      border-radius:0 !important; background:#000 !important;
+    }
+    .nexus-os-game-player { display:block !important; position:relative !important; width:100% !important; height:100% !important; min-width:0 !important; min-height:0 !important; flex:1 1 auto !important; overflow:hidden !important; padding:0 !important; margin:0 !important; }
+    .nexus-os-game-player .nexus-os-app-frame { display:block !important; position:absolute !important; inset:0 !important; width:100% !important; height:100% !important; min-height:0 !important; border:0 !important; margin:0 !important; padding:0 !important; }
+    #nexus-os-shell.nexus-os-game-mode > nav { transform:translateY(calc(100% + 24px)) !important; opacity:0 !important; pointer-events:none !important; transition:transform .22s ease,opacity .18s ease !important; }
+    #nexus-os-shell.nexus-os-game-mode.nexus-os-game-controls-visible > nav { transform:translateY(0) !important; opacity:1 !important; pointer-events:none !important; }
+    #nexus-os-shell.nexus-os-game-mode.nexus-os-game-controls-visible > nav .nexus-os-dock { pointer-events:auto !important; }
+    #nexus-os-shell.nexus-os-game-mode #nexus-os-game-edge-reveal { display:block !important; position:fixed !important; left:0 !important; right:0 !important; bottom:0 !important; height:12px !important; z-index:10070 !important; cursor:default; }
+
+    @media (max-width:760px) {
+      #nexus-os-desktop-shortcuts { grid-template-columns:repeat(3,48px) !important; grid-auto-rows:50px !important; gap:8px !important; padding:4px !important; max-height:calc(100dvh - 96px) !important; }
+      #nexus-os-desktop-shortcuts > .nexus-os-icon,
+      #nexus-os-installed-shortcuts .nexus-os-icon { width:48px !important; height:48px !important; min-height:48px !important; padding:3px !important; }
+      #nexus-os-desktop-shortcuts .nexus-os-icon-glyph,
+      #nexus-os-installed-shortcuts .nexus-os-icon-glyph { width:40px !important; height:40px !important; min-width:40px !important; min-height:40px !important; max-width:40px !important; max-height:40px !important; }
+      #nexus-os-store-list.nexus-os-store-grid { grid-template-columns:minmax(0,1fr) !important; }
+      #nexus-os-store-list .nexus-os-store-card { min-height:230px !important; padding:12px !important; }
+      #nexus-os-store-list .nexus-os-store-card-actions { grid-template-columns:minmax(68px,auto) minmax(0,1fr) !important; }
+    }
+
+
+
+    /* IMMERSIVE WORLDS: scenic environments, animated layers and themed surfaces. */
+    body[class*="theme-"] { isolation: isolate; }
+    body[class*="theme-"]::before,
+    body[class*="theme-"]::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+    body[class*="theme-"]::before { opacity: .72; }
+    body[class*="theme-"]::after { opacity: .42; }
+
+    @keyframes nexusWorldDrift {
+      0% { transform: translate3d(-1.5%, 0, 0) scale(1.02); }
+      100% { transform: translate3d(1.5%, -1%, 0) scale(1.06); }
+    }
+    @keyframes nexusWorldRise {
+      from { background-position: 0 120%; }
+      to { background-position: 35px -20%; }
+    }
+    @keyframes nexusWorldSweep {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes nexusWorldTwinkle {
+      0%,100% { opacity: .25; filter: brightness(.8); }
+      50% { opacity: .8; filter: brightness(1.5); }
+    }
+    @keyframes nexusWorldRain {
+      from { background-position: 0 0, 0 0; }
+      to { background-position: -55px 480px, 30px 640px; }
+    }
+    @keyframes nexusWorldBubbles {
+      from { background-position: 0 115%, 35px 120%, 80px 130%; }
+      to { background-position: 0 -25%, 35px -35%, 80px -50%; }
+    }
+    @keyframes nexusWorldClouds {
+      from { transform: translateX(-3%) translateY(0); }
+      to { transform: translateX(3%) translateY(-1.5%); }
+    }
+    @keyframes nexusWorldFog {
+      from { transform: translateX(-4%) scale(1.02); opacity: .22; }
+      to { transform: translateX(4%) scale(1.08); opacity: .45; }
+    }
+
+    /* Rainy Cyber City — rainy glass, a distant skyline and neon windows. */
+    body.theme-raincity {
+      --bg-color: #050b18; --card-bg: rgba(9, 20, 39, .88); --card-border: rgba(56, 189, 248, .26); --glow-color: rgba(34, 211, 238, .24); --text-main: #e8f7ff;
+      background-image: radial-gradient(ellipse at 78% 12%, rgba(14,165,233,.22), transparent 34%), linear-gradient(180deg,#050b18 0%,#10162c 60%,#060b15 100%);
+    }
+    body.theme-raincity::before {
+      opacity: .58;
+      background: repeating-linear-gradient(105deg, transparent 0 18px, rgba(147,197,253,.22) 19px 20px, transparent 21px 37px), repeating-linear-gradient(100deg, transparent 0 63px, rgba(34,211,238,.16) 64px 65px, transparent 66px 93px);
+      animation: nexusWorldRain 8s linear infinite;
+      mask-image: linear-gradient(180deg, black, rgba(0,0,0,.18));
+    }
+    body.theme-raincity::after {
+      opacity: .9;
+      background: linear-gradient(0deg, rgba(2,6,18,.96) 0 11%, transparent 48%),
+        repeating-linear-gradient(90deg, transparent 0 4.5%, rgba(3,8,22,.96) 4.6% 7.8%, transparent 7.9% 10.6%),
+        repeating-linear-gradient(90deg, transparent 0 13%, rgba(8,18,38,.95) 13.1% 16.8%, transparent 16.9% 22%);
+      background-size: 100% 100%, 100% 45%, 100% 32%;
+      background-position: center, bottom, bottom;
+      background-repeat: no-repeat;
+      filter: drop-shadow(0 -18px 24px rgba(34,211,238,.1));
+    }
+    body.theme-raincity .glass-card:hover { border-color: rgba(34,211,238,.7); box-shadow: 0 0 30px rgba(14,165,233,.18), 0 16px 36px rgba(0,0,0,.28); }
+
+    /* Starship Bridge — navigation grid, radar sweep and a cockpit atmosphere. */
+    body.theme-starship {
+      --bg-color: #050a16; --card-bg: rgba(13, 24, 43, .9); --card-border: rgba(125, 211, 252, .24); --glow-color: rgba(56, 189, 248, .22); --text-main: #e6f5ff;
+      background-image: radial-gradient(ellipse at 50% 0%, rgba(30,64,175,.23), transparent 42%), radial-gradient(circle at 50% 55%, rgba(15,23,42,.2), transparent 42%), linear-gradient(180deg,#040916,#0c1830 68%,#050a14);
+    }
+    body.theme-starship::before {
+      background: radial-gradient(circle at 18% 20%, #e0f2fe 0 1px, transparent 1.8px), radial-gradient(circle at 79% 42%, #7dd3fc 0 1px, transparent 2px), radial-gradient(circle at 45% 76%, #bfdbfe 0 1px, transparent 2px);
+      background-size: 97px 97px, 143px 143px, 181px 181px;
+      animation: nexusWorldTwinkle 5s ease-in-out infinite;
+    }
+    body.theme-starship::after {
+      inset: auto -10% -34% -10%; height: 62%; opacity: .34;
+      background: linear-gradient(rgba(56,189,248,.2) 1px, transparent 1px), linear-gradient(90deg,rgba(56,189,248,.2) 1px,transparent 1px);
+      background-size: 42px 42px; transform: perspective(390px) rotateX(62deg); transform-origin: top center;
+      mask-image: linear-gradient(transparent, black 22%, black 75%, transparent);
+    }
+    body.theme-starship .glass-panel, body.theme-starship .glass-card { border-radius: 14px; box-shadow: inset 0 1px 0 rgba(186,230,253,.08), 0 12px 32px rgba(0,0,0,.2); }
+    body.theme-starship .glass-card:hover { border-color: rgba(125,211,252,.65); box-shadow: 0 0 0 1px rgba(56,189,248,.18), 0 0 28px rgba(14,165,233,.16); }
+
+    /* Underwater Observatory — moving caustic rays and rising bubbles. */
+    body.theme-underwaterlab {
+      --bg-color: #03131f; --card-bg: rgba(4, 31, 48, .88); --card-border: rgba(94, 234, 212, .25); --glow-color: rgba(45, 212, 191, .22); --text-main: #e2fffb;
+      background-image: radial-gradient(ellipse at 48% 2%, rgba(45,212,191,.2), transparent 34%), linear-gradient(180deg,#03111e,#063349 55%,#02111d);
+    }
+    body.theme-underwaterlab::before {
+      background: repeating-conic-gradient(from 8deg at 48% 0%, transparent 0deg 8deg, rgba(103,232,249,.045) 9deg 10deg, transparent 11deg 18deg);
+      filter: blur(4px); animation: nexusWorldDrift 18s ease-in-out infinite alternate;
+    }
+    body.theme-underwaterlab::after {
+      background: radial-gradient(circle, rgba(165,243,252,.42) 0 2px, transparent 3px), radial-gradient(circle, rgba(94,234,212,.28) 0 3px, transparent 4px), radial-gradient(circle, rgba(186,230,253,.3) 0 1.5px, transparent 3px);
+      background-size: 130px 130px, 190px 190px, 90px 90px; animation: nexusWorldBubbles 22s linear infinite; opacity: .5;
+    }
+    body.theme-underwaterlab .glass-card, body.theme-underwaterlab .glass-panel { backdrop-filter: blur(18px) saturate(125%); border-color: rgba(94,234,212,.23); }
+
+    /* Haunted Manor — moonlit windows and drifting spectral fog. */
+    body.theme-hauntedmanor {
+      --bg-color: #100b19; --card-bg: rgba(28, 19, 39, .9); --card-border: rgba(196, 181, 253, .22); --glow-color: rgba(167, 139, 250, .2); --text-main: #f1ebff;
+      background-image: radial-gradient(ellipse at 50% 8%, rgba(167,139,250,.2), transparent 34%), linear-gradient(180deg,#0a0b19,#1b1428 62%,#100d18);
+    }
+    body.theme-hauntedmanor::before {
+      background: radial-gradient(ellipse at 12% 78%, rgba(167,139,250,.19), transparent 35%), radial-gradient(ellipse at 88% 68%, rgba(129,140,248,.16), transparent 37%), linear-gradient(180deg, transparent 56%, rgba(10,8,18,.3));
+      filter: blur(12px); animation: nexusWorldFog 18s ease-in-out infinite alternate;
+    }
+    body.theme-hauntedmanor::after {
+      background: radial-gradient(ellipse at 50% 100%, rgba(148,163,184,.12), transparent 42%), repeating-linear-gradient(90deg, transparent 0 16%, rgba(3,7,18,.42) 16.2% 17.5%, transparent 17.7% 32%);
+      mask-image: linear-gradient(transparent 35%, black 100%);
+    }
+    body.theme-hauntedmanor .glass-card { border-color: rgba(196,181,253,.25); box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 14px 38px rgba(0,0,0,.22); }
+
+    /* Cloud Kingdom — drifting cloud banks and a luminous sun halo. */
+    body.theme-cloudkingdom {
+      --bg-color: #172a48; --card-bg: rgba(28, 52, 81, .76); --card-border: rgba(224, 242, 254, .26); --glow-color: rgba(186, 230, 253, .25); --text-main: #f3faff;
+      background-image: radial-gradient(ellipse at 50% 4%, rgba(253,230,190,.24), transparent 30%), linear-gradient(180deg,#1d3151,#526a88 62%,#243a58);
+    }
+    body.theme-cloudkingdom::before {
+      background: radial-gradient(ellipse at 12% 62%, rgba(255,255,255,.25) 0 8%, transparent 22%), radial-gradient(ellipse at 28% 68%, rgba(255,255,255,.18) 0 7%, transparent 21%), radial-gradient(ellipse at 76% 57%, rgba(219,234,254,.24) 0 9%, transparent 24%), radial-gradient(ellipse at 93% 66%, rgba(255,255,255,.16) 0 8%, transparent 20%);
+      filter: blur(13px); animation: nexusWorldClouds 28s ease-in-out infinite alternate;
+    }
+    body.theme-cloudkingdom::after {
+      background: radial-gradient(circle at 78% 16%, rgba(255,236,190,.2) 0 5%, transparent 17%), linear-gradient(180deg, transparent 70%, rgba(12,29,54,.23));
+    }
+    body.theme-cloudkingdom .glass-card, body.theme-cloudkingdom .glass-panel { background: rgba(20,42,69,.63); border-color: rgba(224,242,254,.24); backdrop-filter: blur(22px); }
+
+    /* Pixel Realm — blocky stone tiles, CRT texture and arcade framing. */
+    body.theme-pixelrealm {
+      --bg-color: #10101b; --card-bg: rgba(30, 31, 51, .94); --card-border: rgba(250, 204, 21, .28); --glow-color: rgba(251, 146, 60, .2); --text-main: #fff8e7;
+      background-image: linear-gradient(135deg,#10101b,#211a2a 60%,#0b111e);
+    }
+    body.theme-pixelrealm::before {
+      background: linear-gradient(90deg,rgba(203,213,225,.055) 1px,transparent 1px), linear-gradient(rgba(203,213,225,.055) 1px,transparent 1px), repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 2px,transparent 2px 5px);
+      background-size: 18px 18px,18px 18px,100% 5px; opacity:.56;
+    }
+    body.theme-pixelrealm::after {
+      background: radial-gradient(circle at 13% 83%, rgba(251,146,60,.2), transparent 18%), radial-gradient(circle at 86% 18%, rgba(250,204,21,.12), transparent 22%);
+    }
+    body.theme-pixelrealm .glass-card, body.theme-pixelrealm .glass-panel, body.theme-pixelrealm button { border-radius: 9px; box-shadow: 3px 3px 0 rgba(0,0,0,.3); }
+    body.theme-pixelrealm .glass-card:hover { border-color: rgba(250,204,21,.65); box-shadow: 0 0 20px rgba(251,146,60,.13), 3px 3px 0 rgba(0,0,0,.3); }
+
+    /* Enchanted Library — old oak shelves, brass details and floating dust motes. */
+    body.theme-library {
+      --bg-color: #17100d; --card-bg: rgba(43, 29, 21, .91); --card-border: rgba(217, 170, 101, .23); --glow-color: rgba(245, 185, 91, .18); --text-main: #fff4df;
+      background-image: radial-gradient(ellipse at 50% 0%, rgba(245,158,11,.18), transparent 34%), linear-gradient(145deg,#100c0a,#2a1b14 58%,#120e0c);
+    }
+    body.theme-library::before {
+      background: repeating-linear-gradient(0deg, transparent 0 47px, rgba(201,146,76,.085) 48px 52px, transparent 53px 94px), repeating-linear-gradient(90deg, rgba(9,6,4,.18) 0 2px, transparent 2px 118px);
+      opacity:.62;
+    }
+    body.theme-library::after {
+      background: radial-gradient(circle at 18% 24%, rgba(255,230,163,.6) 0 1px, transparent 2px), radial-gradient(circle at 74% 62%, rgba(255,230,163,.42) 0 1.5px, transparent 3px), radial-gradient(ellipse at 50% 0%, rgba(251,191,36,.13), transparent 54%);
+      background-size: 120px 120px, 170px 170px, 100% 100%; animation: nexusWorldTwinkle 7s ease-in-out infinite;
+    }
+    body.theme-library .glass-card, body.theme-library .glass-panel { border-color: rgba(217,170,101,.24); box-shadow: inset 0 1px 0 rgba(255,240,210,.035), 0 12px 30px rgba(0,0,0,.22); }
+
+    /* Cyber Garden — glowing botanical silhouettes and fireflies. */
+    body.theme-cybergarden {
+      --bg-color: #061511; --card-bg: rgba(9, 34, 27, .9); --card-border: rgba(74, 222, 128, .25); --glow-color: rgba(45, 212, 191, .2); --text-main: #eafff1;
+      background-image: radial-gradient(ellipse at 18% 15%, rgba(16,185,129,.18), transparent 32%), radial-gradient(ellipse at 87% 82%, rgba(34,211,238,.14), transparent 38%), linear-gradient(145deg,#04110e,#0a261b 58%,#071b1a);
+    }
+    body.theme-cybergarden::before {
+      background: repeating-radial-gradient(ellipse at 0% 100%, transparent 0 17px, rgba(74,222,128,.11) 18px 19px, transparent 20px 42px), repeating-radial-gradient(ellipse at 100% 0%, transparent 0 21px, rgba(45,212,191,.09) 22px 23px, transparent 24px 48px);
+      opacity:.62; animation: nexusWorldDrift 20s ease-in-out infinite alternate;
+    }
+    body.theme-cybergarden::after {
+      background: radial-gradient(circle at 12% 26%, rgba(190,242,100,.8) 0 1px, transparent 3px), radial-gradient(circle at 68% 66%, rgba(110,231,183,.65) 0 1.5px, transparent 4px), radial-gradient(circle at 88% 24%, rgba(103,232,249,.7) 0 1px, transparent 3px);
+      background-size: 190px 190px, 230px 230px, 150px 150px; animation: nexusWorldTwinkle 6s ease-in-out infinite;
+    }
+    body.theme-cybergarden .glass-card:hover { border-color: rgba(74,222,128,.62); box-shadow: 0 0 28px rgba(16,185,129,.16), 0 14px 34px rgba(0,0,0,.22); }
+
+    @media (prefers-reduced-motion: reduce) {
+      body[class*="theme-"]::before, body[class*="theme-"]::after { animation: none !important; }
+    }

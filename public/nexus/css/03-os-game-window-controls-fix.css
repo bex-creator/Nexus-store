@@ -1,0 +1,75 @@
+    /* Keep the immersive game full-viewport, but restore its window controls at the top. */
+    html body #nexus-os-shell.nexus-os-game-mode .nexus-os-window[data-nexus-os-game="true"] > .nexus-os-window-titlebar {
+      display: flex !important;
+      position: absolute !important;
+      inset: 0 0 auto 0 !important;
+      width: 100% !important;
+      height: 46px !important;
+      min-height: 46px !important;
+      max-height: 46px !important;
+      padding: 0 12px 0 15px !important;
+      align-items: center !important;
+      gap: 10px !important;
+      overflow: hidden !important;
+      z-index: 10080 !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+      cursor: default !important;
+      background: linear-gradient(180deg, rgba(10,16,29,.92), rgba(10,16,29,.72)) !important;
+      border: 0 !important;
+      border-bottom: 1px solid rgba(226,232,240,.15) !important;
+      box-shadow: 0 8px 24px rgba(0,0,0,.18) !important;
+      backdrop-filter: blur(18px) saturate(125%) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(125%) !important;
+      touch-action: auto !important;
+    }
+    html body #nexus-os-shell.nexus-os-game-mode .nexus-os-window[data-nexus-os-game="true"] > .nexus-os-window-titlebar > div:first-of-type {
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+    }
+    html body #nexus-os-shell.nexus-os-game-mode .nexus-os-window[data-nexus-os-game="true"] .nexus-os-win-control {
+      display: grid !important;
+      flex: 0 0 30px !important;
+      width: 30px !important;
+      height: 30px !important;
+      min-width: 30px !important;
+      min-height: 30px !important;
+      border-radius: 9px !important;
+      color: #dbeafe !important;
+      background: rgba(255,255,255,.055) !important;
+      font-size: 14px !important;
+      cursor: pointer !important;
+      pointer-events: auto !important;
+    }
+    html body #nexus-os-shell.nexus-os-game-mode .nexus-os-window[data-nexus-os-game="true"] .nexus-os-win-control:hover {
+      background: rgba(255,255,255,.16) !important;
+      color: white !important;
+    }
+    html body #nexus-os-shell.nexus-os-game-mode .nexus-os-window[data-nexus-os-game="true"] .nexus-os-win-control[title="Close"]:hover {
+      background: rgba(244,63,94,.82) !important;
+      color: white !important;
+    }
+    /* The iframe remains full-screen below the overlay titlebar. */
+    html body #nexus-os-shell.nexus-os-game-mode .nexus-os-window[data-nexus-os-game="true"] > .nexus-os-window-body {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      overflow: hidden !important;
+      z-index: 1 !important;
+    }
+    html body #nexus-os-shell.nexus-os-game-mode .nexus-os-window[data-nexus-os-game="true"] .nexus-os-game-player,
+    html body #nexus-os-shell.nexus-os-game-mode .nexus-os-window[data-nexus-os-game="true"] .nexus-os-app-frame {
+      position: absolute !important;
+      inset: 0 !important;
+      display: block !important;
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border: 0 !important;
+    }

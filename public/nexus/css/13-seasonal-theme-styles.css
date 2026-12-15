@@ -1,0 +1,188 @@
+    /* Halloween: haunted violet shadows, pumpkin-orange glow, and subtle ember-like light. */
+    body.theme-halloween {
+      --bg-color: #100b1d;
+      --card-bg: rgba(32, 20, 48, 0.91);
+      --card-border: rgba(251, 146, 60, 0.24);
+      --glow-color: rgba(249, 115, 22, 0.28);
+      --text-main: #fff7ed;
+      background-image:
+        radial-gradient(ellipse at 12% 8%, rgba(124, 58, 237, .23), transparent 39%),
+        radial-gradient(ellipse at 92% 15%, rgba(249, 115, 22, .20), transparent 38%),
+        radial-gradient(ellipse at 52% 100%, rgba(88, 28, 135, .18), transparent 48%),
+        linear-gradient(145deg, #0b0815, #1a1028 58%, #211006);
+      background-attachment: fixed;
+    }
+
+    body.theme-halloween .glass-panel,
+    body.theme-halloween .glass-card {
+      border-color: rgba(251, 146, 60, .22);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, .20);
+    }
+
+    body.theme-halloween .glass-card:hover {
+      border-color: rgba(251, 146, 60, .52);
+      box-shadow: 0 14px 38px rgba(67, 30, 95, .32), 0 0 0 1px rgba(249, 115, 22, .09);
+    }
+
+    body.theme-halloween .theme-preset-btn[data-arg="halloween"] {
+      border-color: rgba(251, 146, 60, .55);
+      background: linear-gradient(135deg, rgba(38, 20, 64, .97), rgba(77, 35, 8, .92));
+    }
+
+    /* Seasonal Christmas theme: evergreen, cranberry, warm gold, and gentle snowfall. */
+    body.theme-christmas {
+      --bg-color: #081a13;
+      --card-bg: rgba(13, 39, 29, 0.91);
+      --card-border: rgba(220, 190, 125, 0.22);
+      --glow-color: rgba(190, 45, 57, 0.24);
+      --text-main: #f5f7ef;
+      background-image:
+        linear-gradient(180deg, rgba(4, 20, 13, .54), rgba(5, 18, 14, .76)),
+        url("https://www.shutterstock.com/shutterstock/videos/3944240357/thumb/1.jpg?ip=x480"),
+        radial-gradient(2px 2px at 28px 38px, rgba(255,255,255,.88) 48%, transparent 62%),
+        radial-gradient(2.5px 2.5px at 112px 154px, rgba(226,240,255,.76) 48%, transparent 64%),
+        radial-gradient(ellipse at 8% 0%, rgba(22,163,74,.20), transparent 42%),
+        radial-gradient(ellipse at 100% 12%, rgba(220,38,38,.17), transparent 44%),
+        linear-gradient(145deg, #071810, #10251c 56%, #190e13);
+      background-size: cover, cover, 200px 200px, 300px 300px, auto, auto, auto;
+      background-position: center center, center center, 0 0, 40px 20px, 0 0, 0 0, 0 0;
+      background-repeat: no-repeat, no-repeat, repeat, repeat, no-repeat, no-repeat, no-repeat;
+      background-attachment: fixed;
+      animation: nexusChristmasSnowfall 28s linear infinite;
+    }
+
+    @keyframes nexusChristmasSnowfall {
+      to {
+        background-position: center center, center center, 0 200px, 120px 320px, 0 0, 0 0, 0 0;
+      }
+    }
+
+    body.theme-christmas .glass-panel,
+    body.theme-christmas .glass-card {
+      border-color: rgba(220, 190, 125, .22);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, .16);
+    }
+
+    body.theme-christmas .glass-card:hover {
+      border-color: rgba(220, 65, 76, .48);
+      box-shadow: 0 14px 38px rgba(7, 45, 28, .28), 0 0 0 1px rgba(220, 65, 76, .08);
+    }
+
+    body.theme-christmas .theme-preset-btn[data-arg="christmas"] {
+      border-color: rgba(217, 181, 104, .5);
+      background: linear-gradient(135deg, rgba(11, 54, 35, .96), rgba(69, 20, 29, .92));
+    }
+
+
+    /* Expanded theme gallery: atmospheric color fields, restrained motion, and matching glass surfaces. */
+    @keyframes nexusThemeAtmosphere {
+      0% { transform: translate3d(-1.2%, -1%, 0) scale(1.02); opacity: .72; }
+      50% { opacity: .95; }
+      100% { transform: translate3d(1.2%, 1%, 0) scale(1.08); opacity: .78; }
+    }
+    @keyframes nexusThemeGridDrift {
+      from { background-position: 0 0, 0 0, center; }
+      to { background-position: 0 34px, 34px 0, center; }
+    }
+    @keyframes nexusThemePrism {
+      0% { filter: hue-rotate(0deg) saturate(1.05); }
+      50% { filter: hue-rotate(28deg) saturate(1.28); }
+      100% { filter: hue-rotate(0deg) saturate(1.05); }
+    }
+
+    body.theme-nebula {
+      --bg-color: #090b20; --card-bg: rgba(25, 22, 55, .88); --card-border: rgba(192, 132, 252, .28); --glow-color: rgba(168, 85, 247, .28); --text-main: #f5efff;
+      background-image: radial-gradient(ellipse at 12% 12%, rgba(124,58,237,.28), transparent 38%), radial-gradient(ellipse at 86% 22%, rgba(219,39,119,.19), transparent 38%), radial-gradient(ellipse at 52% 100%, rgba(37,99,235,.20), transparent 48%), linear-gradient(145deg,#07091a,#14102e 58%,#090b1b);
+    }
+    body.theme-nebula::before { background: radial-gradient(circle at 20% 18%, rgba(255,255,255,.32) 0 1px, transparent 1.8px), radial-gradient(circle at 70% 55%, rgba(216,180,254,.28) 0 1px, transparent 2px), radial-gradient(ellipse at 44% 38%, rgba(168,85,247,.18), transparent 56%); background-size: 94px 94px, 137px 137px, 100% 100%; animation: nexusThemeAtmosphere 22s ease-in-out infinite alternate; }
+
+    body.theme-synthwave {
+      --bg-color: #130923; --card-bg: rgba(38, 18, 57, .90); --card-border: rgba(244, 114, 182, .30); --glow-color: rgba(236, 72, 153, .30); --text-main: #fff0fb;
+      background-image: radial-gradient(ellipse at 50% 5%, rgba(236,72,153,.22), transparent 36%), radial-gradient(ellipse at 8% 78%, rgba(124,58,237,.20), transparent 42%), linear-gradient(180deg,#10091f,#211039 55%,#120a24);
+    }
+    body.theme-synthwave::before { background: linear-gradient(rgba(244,114,182,.10) 1px, transparent 1px), linear-gradient(90deg, rgba(244,114,182,.10) 1px, transparent 1px), radial-gradient(ellipse at 50% 100%, rgba(249,115,22,.20), transparent 45%); background-size: 42px 42px, 42px 42px, 100% 100%; mask-image: linear-gradient(to bottom, transparent 6%, black 95%); animation: nexusThemeGridDrift 16s linear infinite; }
+    body.theme-synthwave .glass-card:hover { border-color: rgba(244,114,182,.62); box-shadow: 0 0 28px rgba(217,70,239,.18), 0 12px 34px rgba(0,0,0,.22); }
+
+    body.theme-holographic {
+      --bg-color: #0c1723; --card-bg: rgba(19, 34, 52, .86); --card-border: rgba(103, 232, 249, .28); --glow-color: rgba(192, 132, 252, .26); --text-main: #f2fbff;
+      background-image: radial-gradient(ellipse at 0% 10%, rgba(34,211,238,.20), transparent 38%), radial-gradient(ellipse at 100% 12%, rgba(244,114,182,.20), transparent 40%), radial-gradient(ellipse at 50% 100%, rgba(167,139,250,.19), transparent 48%), linear-gradient(135deg,#09131e,#17243c 55%,#21152b);
+    }
+    body.theme-holographic::before { background: linear-gradient(118deg, rgba(34,211,238,.07), rgba(196,181,253,.10), rgba(244,114,182,.08), rgba(253,224,71,.06)); background-size: 220% 220%; mix-blend-mode: screen; animation: nexusThemePrism 18s ease-in-out infinite; }
+    body.theme-holographic .glass-card, body.theme-holographic .glass-panel { border-color: rgba(167, 211, 240, .34); box-shadow: inset 0 1px 0 rgba(255,255,255,.035); }
+
+    body.theme-toxic {
+      --bg-color: #07150f; --card-bg: rgba(12, 34, 23, .91); --card-border: rgba(163, 230, 53, .28); --glow-color: rgba(132, 204, 22, .24); --text-main: #f2ffe3;
+      background-image: radial-gradient(ellipse at 15% 6%, rgba(132,204,22,.22), transparent 38%), radial-gradient(ellipse at 92% 82%, rgba(16,185,129,.17), transparent 40%), linear-gradient(145deg,#06110b,#102516 60%,#08170e);
+    }
+    body.theme-toxic::before { background: repeating-linear-gradient(0deg, rgba(163,230,53,.035) 0 1px, transparent 1px 5px), radial-gradient(circle at 24% 34%, rgba(190,242,100,.16), transparent 26%), radial-gradient(circle at 80% 72%, rgba(16,185,129,.16), transparent 30%); animation: nexusThemeAtmosphere 14s ease-in-out infinite alternate; }
+    body.theme-toxic .glass-card:hover { box-shadow: 0 0 28px rgba(132,204,22,.17), 0 14px 38px rgba(0,0,0,.2); }
+
+    body.theme-candy {
+      --bg-color: #241126; --card-bg: rgba(57, 29, 59, .88); --card-border: rgba(249, 168, 212, .28); --glow-color: rgba(244, 114, 182, .28); --text-main: #fff3fb;
+      background-image: radial-gradient(ellipse at 8% 8%, rgba(244,114,182,.24), transparent 38%), radial-gradient(ellipse at 94% 12%, rgba(192,132,252,.22), transparent 40%), radial-gradient(ellipse at 55% 100%, rgba(251,113,133,.15), transparent 46%), linear-gradient(145deg,#1e1027,#32172f 58%,#1b1125);
+    }
+    body.theme-candy::before { background: radial-gradient(circle at 16% 30%, rgba(251,207,232,.16) 0 2px, transparent 3px), radial-gradient(circle at 78% 62%, rgba(196,181,253,.16) 0 3px, transparent 4px), radial-gradient(ellipse at 50% 50%, rgba(244,114,182,.10), transparent 60%); background-size: 78px 78px, 112px 112px, 100% 100%; animation: nexusThemeAtmosphere 19s ease-in-out infinite alternate; }
+
+    body.theme-volcano {
+      --bg-color: #190b0a; --card-bg: rgba(48, 22, 18, .91); --card-border: rgba(251, 146, 60, .28); --glow-color: rgba(234, 88, 12, .29); --text-main: #fff4ea;
+      background-image: radial-gradient(ellipse at 50% 100%, rgba(234,88,12,.27), transparent 46%), radial-gradient(ellipse at 8% 12%, rgba(185,28,28,.20), transparent 39%), linear-gradient(145deg,#100909,#2a110e 55%,#180d0a);
+    }
+    body.theme-volcano::before { background: radial-gradient(ellipse at 50% 100%, rgba(251,146,60,.18), transparent 38%), repeating-linear-gradient(130deg, transparent 0 24px, rgba(251,146,60,.022) 25px 26px); animation: nexusThemeAtmosphere 17s ease-in-out infinite alternate; }
+
+    body.theme-deepsea {
+      --bg-color: #03151f; --card-bg: rgba(6, 37, 49, .90); --card-border: rgba(45, 212, 191, .26); --glow-color: rgba(20, 184, 166, .25); --text-main: #e7fffd;
+      background-image: radial-gradient(ellipse at 18% 10%, rgba(6,182,212,.22), transparent 38%), radial-gradient(ellipse at 88% 78%, rgba(20,184,166,.20), transparent 42%), linear-gradient(155deg,#02101c,#063040 60%,#041a23);
+    }
+    body.theme-deepsea::before { background: radial-gradient(circle at 20% 25%, rgba(94,234,212,.20) 0 1.5px, transparent 3px), radial-gradient(circle at 75% 70%, rgba(103,232,249,.16) 0 2px, transparent 4px), radial-gradient(ellipse at 50% 100%, rgba(13,148,136,.15), transparent 55%); background-size: 130px 130px, 170px 170px, 100% 100%; animation: nexusThemeAtmosphere 20s ease-in-out infinite alternate; }
+
+    body.theme-champagne {
+      --bg-color: #17130c; --card-bg: rgba(43, 34, 20, .91); --card-border: rgba(234, 179, 8, .26); --glow-color: rgba(202, 138, 4, .24); --text-main: #fff9e9;
+      background-image: radial-gradient(ellipse at 9% 4%, rgba(234,179,8,.18), transparent 39%), radial-gradient(ellipse at 90% 85%, rgba(180,83,9,.18), transparent 43%), linear-gradient(145deg,#100e0a,#2b2417 56%,#16130e);
+    }
+    body.theme-champagne::before { background: radial-gradient(circle at 24% 28%, rgba(253,230,138,.14) 0 1px, transparent 2px), radial-gradient(circle at 78% 66%, rgba(250,204,21,.12) 0 1px, transparent 2px); background-size: 100px 100px, 150px 150px; animation: nexusThemeAtmosphere 24s ease-in-out infinite alternate; }
+
+    body.theme-lavender {
+      --bg-color: #171327; --card-bg: rgba(42, 33, 63, .89); --card-border: rgba(196, 181, 253, .28); --glow-color: rgba(167, 139, 250, .25); --text-main: #f7f2ff;
+      background-image: radial-gradient(ellipse at 10% 12%, rgba(167,139,250,.23), transparent 40%), radial-gradient(ellipse at 92% 90%, rgba(216,180,254,.15), transparent 44%), linear-gradient(145deg,#121020,#27203c 58%,#171328);
+    }
+    body.theme-lavender::before { background: radial-gradient(circle at 15% 25%, rgba(237,233,254,.16) 0 1px, transparent 2px), radial-gradient(ellipse at 78% 22%, rgba(196,181,253,.13), transparent 42%); background-size: 105px 105px, 100% 100%; animation: nexusThemeAtmosphere 21s ease-in-out infinite alternate; }
+
+    body.theme-monochrome {
+      --bg-color: #101216; --card-bg: rgba(31, 35, 42, .92); --card-border: rgba(203, 213, 225, .18); --glow-color: rgba(148, 163, 184, .16); --text-main: #f1f5f9;
+      background-image: radial-gradient(ellipse at 50% 0%, rgba(148,163,184,.16), transparent 45%), linear-gradient(145deg,#0c0e12,#1a1e25 58%,#0f1217);
+    }
+    body.theme-monochrome::before { background: repeating-linear-gradient(0deg, rgba(226,232,240,.025) 0 1px, transparent 1px 7px); opacity: .65; }
+
+    body.theme-nebula .glass-panel, body.theme-nebula .glass-card,
+    body.theme-synthwave .glass-panel, body.theme-synthwave .glass-card,
+    body.theme-holographic .glass-panel, body.theme-holographic .glass-card,
+    body.theme-toxic .glass-panel, body.theme-toxic .glass-card,
+    body.theme-candy .glass-panel, body.theme-candy .glass-card,
+    body.theme-volcano .glass-panel, body.theme-volcano .glass-card,
+    body.theme-deepsea .glass-panel, body.theme-deepsea .glass-card,
+    body.theme-champagne .glass-panel, body.theme-champagne .glass-card,
+    body.theme-lavender .glass-panel, body.theme-lavender .glass-card,
+    body.theme-monochrome .glass-panel, body.theme-monochrome .glass-card { backdrop-filter: blur(16px) saturate(135%); -webkit-backdrop-filter: blur(16px) saturate(135%); }
+
+    body.theme-nebula .glass-card:hover, body.theme-lavender .glass-card:hover { border-color: rgba(196,181,253,.55); box-shadow: 0 0 28px rgba(139,92,246,.16), 0 12px 34px rgba(0,0,0,.2); }
+    body.theme-holographic .glass-card:hover { box-shadow: 0 0 28px rgba(34,211,238,.16), 0 12px 34px rgba(0,0,0,.2); }
+    body.theme-deepsea .glass-card:hover { border-color: rgba(45,212,191,.55); box-shadow: 0 0 26px rgba(20,184,166,.16), 0 12px 34px rgba(0,0,0,.2); }
+    body.theme-champagne .glass-card:hover { border-color: rgba(234,179,8,.5); box-shadow: 0 0 25px rgba(202,138,4,.13), 0 12px 34px rgba(0,0,0,.2); }
+
+    .theme-preset-btn[data-arg="nebula"] { background: linear-gradient(135deg,#100d2e,#32104b); }
+    .theme-preset-btn[data-arg="synthwave"] { background: linear-gradient(135deg,#170c2b,#4b1745); }
+    .theme-preset-btn[data-arg="holographic"] { background: linear-gradient(135deg,#102536,#30234c,#4a2540); }
+    .theme-preset-btn[data-arg="toxic"] { background: linear-gradient(135deg,#071b16,#243a0b); }
+    .theme-preset-btn[data-arg="candy"] { background: linear-gradient(135deg,#32172e,#4b2450); }
+    .theme-preset-btn[data-arg="volcano"] { background: linear-gradient(135deg,#230c0d,#4a1c0b); }
+    .theme-preset-btn[data-arg="deepsea"] { background: linear-gradient(135deg,#031c2d,#073c43); }
+    .theme-preset-btn[data-arg="champagne"] { background: linear-gradient(135deg,#211b12,#49351a); }
+    .theme-preset-btn[data-arg="lavender"] { background: linear-gradient(135deg,#201633,#38264c); }
+    .theme-preset-btn[data-arg="monochrome"] { background: linear-gradient(135deg,#101215,#30343b); }
+
+    @media (prefers-reduced-motion: reduce) {
+      body.theme-christmas, body.theme-nebula::before, body.theme-synthwave::before,
+      body.theme-holographic::before, body.theme-toxic::before, body.theme-candy::before,
+      body.theme-volcano::before, body.theme-deepsea::before, body.theme-champagne::before,
+      body.theme-lavender::before { animation: none !important; }
+    }

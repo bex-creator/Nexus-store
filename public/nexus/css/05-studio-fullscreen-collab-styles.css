@@ -1,0 +1,95 @@
+    #nexus-hub-panel-studio.nexus-studio-fullscreen-active{position:fixed!important;inset:0!important;z-index:12000!important;display:block!important;width:100vw!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#080d18!important;color:#eef5ff!important;border-radius:0!important}
+    #nexus-hub-panel-studio.nexus-studio-fullscreen-active #studio-workbench-content{display:block!important;height:100dvh!important;width:100vw!important;overflow:hidden!important;background:radial-gradient(ellipse at 0% 0%,rgba(34,211,238,.07),transparent 32%),#080d18}
+    #studio-entry-screen{font-family:Inter,ui-sans-serif,system-ui,sans-serif}
+    #studio-fullscreen-toolbar{position:relative;height:62px;min-height:62px;z-index:12004;box-sizing:border-box}
+    .studio-toolbar-btn,.studio-toolbar-icon{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;min-width:36px;padding:8px 11px;border:1px solid rgba(148,163,184,.18);border-radius:11px;background:rgba(255,255,255,.045);color:#dbeafe;font-size:12px;font-weight:750;transition:background .16s,border-color .16s,color .16s}
+    .studio-toolbar-icon{width:38px;padding:0;font-size:17px}
+    .studio-toolbar-btn:hover,.studio-toolbar-icon:hover{background:rgba(34,211,238,.12);border-color:rgba(34,211,238,.35);color:#fff}
+    .studio-exit-btn:hover{background:rgba(248,113,113,.14);border-color:rgba(248,113,113,.35)}
+    #studio-drawer-backdrop{position:fixed;inset:62px 0 0;z-index:12001;background:rgba(0,0,0,.44);backdrop-filter:blur(2px)}
+    .studio-slideout{position:fixed;top:62px;bottom:0;z-index:12002;width:min(390px,94vw);background:#0b1220;border:1px solid rgba(148,163,184,.16);box-shadow:0 24px 70px rgba(0,0,0,.48);overflow:hidden;display:flex;flex-direction:column;transition:transform .22s ease;}
+    .studio-slideout-left{left:0;transform:translateX(-105%);border-radius:0 18px 0 0}
+    .studio-slideout-right{right:0;transform:translateX(105%);width:min(470px,96vw);border-radius:18px 0 0 0}
+    .studio-slideout.studio-drawer-open{transform:translateX(0)}
+    .studio-drawer-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;border-bottom:1px solid rgba(148,163,184,.12);flex:none}
+    .studio-drawer-content{padding:14px;overflow:auto;min-height:0;flex:1;overscroll-behavior:contain}
+    .studio-drawer-content>aside,.studio-drawer-content #studio-team-panel,.studio-drawer-content #studio-toolkit{width:100%;max-width:none}
+    .studio-drawer-tab{flex:1;padding:9px 12px;border:1px solid rgba(148,163,184,.18);border-radius:10px;color:#b9c7dc;font-size:12px;font-weight:800}
+    .studio-drawer-tab.active{background:rgba(34,211,238,.13);border-color:rgba(34,211,238,.35);color:#a5f3fc}
+    #nexus-hub-panel-studio.nexus-studio-fullscreen-active .nexus-studio-layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;width:100%!important;height:calc(100dvh - 62px)!important;min-height:0!important;overflow:hidden!important}
+    #nexus-hub-panel-studio.nexus-studio-fullscreen-active .nexus-studio-layout>aside{display:none!important}
+    #nexus-hub-panel-studio.nexus-studio-fullscreen-active .nexus-studio-main{height:100%!important;min-height:0!important;max-height:100%!important;display:flex!important;flex-direction:column!important;gap:0!important;overflow:hidden!important;padding:10px 12px 12px!important}
+    #nexus-hub-panel-studio.nexus-studio-fullscreen-active #studio-editor-empty:not(.hidden){flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:12px;border-radius:24px;background:rgba(15,23,42,.45)}
+    #nexus-hub-panel-studio.nexus-studio-fullscreen-active #studio-editor-shell:not(.hidden){display:flex!important;flex:1;min-height:0;height:100%;flex-direction:column;gap:10px;overflow:hidden}
+    #nexus-hub-panel-studio.nexus-studio-fullscreen-active .nexus-studio-projectbar{flex:none!important;min-height:72px;box-shadow:0 8px 26px rgba(0,0,0,.14)}
+    #nexus-hub-panel-studio.nexus-studio-fullscreen-active .nexus-studio-editor-preview-grid{display:grid!important;grid-template-columns:minmax(250px,.70fr) minmax(0,1.30fr)!important;grid-template-rows:minmax(0,1fr)!important;gap:10px!important;flex:1 1 0%;min-height:0;height:auto!important;max-height:none!important;overflow:hidden!important}
+    #nexus-hub-panel-studio.nexus-studio-fullscreen-active .nexus-studio-code-panel,#nexus-hub-panel-studio.nexus-studio-fullscreen-active .nexus-studio-editor-preview-grid>div:last-child{min-width:0;min-height:0;display:flex;flex-direction:column;height:100%;overflow:hidden}
+    #nexus-hub-panel-studio.nexus-studio-fullscreen-active #studio-code-editor{flex:1;width:100%!important;height:100%!important;min-height:0!important;resize:none!important;font-size:13px!important;line-height:1.65!important;tab-size:2;white-space:pre;overflow:auto!important}
+    #nexus-hub-panel-studio.nexus-studio-fullscreen-active #studio-live-preview{flex:1;width:100%!important;height:100%!important;min-height:0!important;border:0}
+    #nexus-hub-panel-studio.nexus-studio-fullscreen-active #studio-remote-change{flex:none}
+    #nexus-hub-panel-studio.studio-preview-focus .nexus-studio-editor-preview-grid{grid-template-columns:minmax(0,1fr)!important}
+    #nexus-hub-panel-studio.studio-preview-focus .nexus-studio-code-panel{display:none!important}
+    #nexus-hub-panel-studio.studio-preview-focus .nexus-studio-projectbar{min-height:58px}
+    #nexus-hub-panel-studio.studio-preview-focus #studio-live-preview{background:#fff}
+    #studio-editor-shell .nexus-studio-projectbar button,#studio-editor-shell .nexus-studio-projectbar [data-click]{white-space:nowrap}
+    @media(max-width:760px){
+      #studio-fullscreen-toolbar{height:56px;min-height:56px;padding-inline:8px}
+      .studio-toolbar-btn{font-size:0;gap:0;padding:8px;width:38px}
+      .studio-toolbar-btn i{font-size:17px}
+      #nexus-hub-panel-studio.nexus-studio-fullscreen-active .nexus-studio-layout{height:calc(100dvh - 56px)!important}
+      .studio-slideout{top:56px}
+      #studio-drawer-backdrop{inset-top:56px;top:56px}
+      #nexus-hub-panel-studio.nexus-studio-fullscreen-active .nexus-studio-main{padding:6px!important}
+      #nexus-hub-panel-studio.nexus-studio-fullscreen-active .nexus-studio-editor-preview-grid{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(210px,.55fr) minmax(220px,1fr)!important;overflow:auto}
+      #nexus-hub-panel-studio.nexus-studio-fullscreen-active .nexus-studio-code-panel,#nexus-hub-panel-studio.nexus-studio-fullscreen-active .nexus-studio-editor-preview-grid>div:last-child{min-height:210px}
+      #nexus-hub-panel-studio.nexus-studio-fullscreen-active #studio-code-editor{min-height:180px!important;font-size:12px!important}
+      #nexus-hub-panel-studio.nexus-studio-fullscreen-active .nexus-studio-projectbar{padding:9px!important}
+      #studio-live-presence{display:none!important}
+    }
+    @media(prefers-reduced-motion:reduce){.studio-slideout,.studio-toolbar-btn,.studio-toolbar-icon{transition:none!important}}
+  
+  <style id="nexus-studio-viewport-portal-fix">
+    /* Keep the Studio locked to the browser viewport, not the animated Hub section. */
+    body.nexus-studio-body-lock { overflow:hidden !important; overscroll-behavior:none !important; }
+    html:has(body.nexus-studio-body-lock) { overflow:hidden !important; }
+    #nexus-hub-panel-studio.nexus-studio-fullscreen-active {
+      position:fixed !important; inset:0 !important; z-index:2147000000 !important;
+      width:100vw !important; height:100vh !important; height:100dvh !important;
+      max-width:none !important; max-height:none !important; margin:0 !important;
+      padding:0 !important; overflow:hidden !important; transform:none !important;
+      filter:none !important; contain:none !important; border-radius:0 !important;
+      box-sizing:border-box !important; background:#080d18 !important;
+    }
+    #nexus-hub-panel-studio.nexus-studio-fullscreen-active #studio-workbench-content {
+      position:absolute !important; inset:0 !important; width:100% !important;
+      height:100% !important; max-height:100% !important; overflow:hidden !important;
+    }
+    #nexus-hub-panel-studio.nexus-studio-fullscreen-active #studio-fullscreen-toolbar {
+      position:absolute !important; inset:0 0 auto 0 !important; height:62px !important;
+      min-height:62px !important; width:100% !important; box-sizing:border-box !important;
+      z-index:2147000004 !important;
+    }
+    #nexus-hub-panel-studio.nexus-studio-fullscreen-active .nexus-studio-layout {
+      position:absolute !important; inset:62px 0 0 0 !important;
+      width:100% !important; height:auto !important; max-height:none !important;
+      min-height:0 !important; overflow:hidden !important;
+    }
+    #studio-drawer-backdrop {
+      position:fixed !important; inset:62px 0 0 0 !important; z-index:2147000001 !important;
+    }
+    .studio-slideout {
+      position:fixed !important; top:62px !important; bottom:0 !important;
+      height:auto !important; max-height:none !important; z-index:2147000002 !important;
+      overflow:hidden !important; box-sizing:border-box !important;
+    }
+    .studio-slideout-left { left:0 !important; right:auto !important; }
+    .studio-slideout-right { right:0 !important; left:auto !important; }
+    .studio-drawer-content { min-height:0 !important; overflow:auto !important; overscroll-behavior:contain !important; }
+    @media (max-width:760px) {
+      #nexus-hub-panel-studio.nexus-studio-fullscreen-active #studio-fullscreen-toolbar { height:56px !important; min-height:56px !important; }
+      #nexus-hub-panel-studio.nexus-studio-fullscreen-active .nexus-studio-layout { inset:56px 0 0 0 !important; }
+      #studio-drawer-backdrop { inset:56px 0 0 0 !important; }
+      .studio-slideout { top:56px !important; width:min(390px,96vw) !important; }
+      .studio-slideout-right { width:min(440px,98vw) !important; }
+    }
+    @media (prefers-reduced-motion:reduce) { .studio-slideout { transition:none !important; } }

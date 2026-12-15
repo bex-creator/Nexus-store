@@ -1,0 +1,8 @@
+// Firebase bridge: loads the Firebase SDK as ES modules and exposes the functions on window
+// so the split classic scripts under /nexus/js/app can share one global scope.
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getAuth, signInWithCustomToken, signInAnonymously, onAuthStateChanged, signOut, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import { getFirestore, collection, query, onSnapshot, addDoc, updateDoc, deleteDoc, doc, getDoc, getDocs, setDoc, writeBatch, where, orderBy, limit, startAfter, documentId, arrayUnion, arrayRemove, increment, runTransaction } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+import { getDatabase, ref as rtdbRef, set as rtdbSet, get as rtdbGet, onValue as rtdbOnValue, onDisconnect as rtdbOnDisconnect, remove as rtdbRemove, runTransaction as rtdbRunTransaction } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+
+Object.assign(window, { initializeApp, getAuth, signInWithCustomToken, signInAnonymously, onAuthStateChanged, signOut, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, getFirestore, collection, query, onSnapshot, addDoc, updateDoc, deleteDoc, doc, getDoc, getDocs, setDoc, writeBatch, where, orderBy, limit, startAfter, documentId, arrayUnion, arrayRemove, increment, runTransaction, getDatabase, rtdbRef, rtdbSet, rtdbGet, rtdbOnValue, rtdbOnDisconnect, rtdbRemove, rtdbRunTransaction });

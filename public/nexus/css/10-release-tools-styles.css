@@ -1,0 +1,4 @@
+  #app-changelog { min-height:88px; line-height:1.55; }
+  #btn-auto-changelog:disabled { opacity:.65; cursor:wait; }
+  #app-changelog-status { min-height:14px; }
+  #nexus-publish-rollback-card button:focus-visible,#btn-auto-changelog:focus-visible { outline:2px solid #67e8f9; outline-offset:3px; }
